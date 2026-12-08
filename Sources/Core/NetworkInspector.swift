@@ -40,6 +40,14 @@ final class NetworkInspector: Sendable {
         }
     }
 
+    func configurationChanges() -> AsyncStream<Void> {
+        AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
+            let subscription = ConfigurationSubscription(continuation: continuation)
+            continuation.onTermination = { _ in subscription.stop() }
+            subscription.start()
+        }
+    }
+
     func snapshot(_ path: PathState) async -> NetworkSnapshot {
         await Task.detached(priority: .utility) {
             let store = SCDynamicStoreCreate(nil, "Mlem" as CFString, nil, nil)
@@ -352,5 +360,47 @@ enum AddressFamilyProbe {
             }
         }
         return check
+    }
+}
+
+private final class ConfigurationSubscription: @unchecked Sendable {
+    private let queue = DispatchQueue(label: "MlemSystemConfiguration")
+    private let continuation: AsyncStream<Void>.Continuation
+    private var store: SCDynamicStore?
+
+    init(continuation: AsyncStream<Void>.Continuation) {
+        self.continuation = continuation
+    }
+
+    func start() {
+        queue.async {
+            var context = SCDynamicStoreContext(version: 0,
+                info: Unmanaged.passUnretained(self).toOpaque(), retain: nil, release: nil, copyDescription: nil)
+            guard let store = SCDynamicStoreCreate(nil, "Mlem" as CFString, { _, _, pointer in
+                guard let pointer else { return }
+                let subscription = Unmanaged<ConfigurationSubscription>.fromOpaque(pointer).takeUnretainedValue()
+                subscription.continuation.yield(())
+            }, &context) else {
+                self.continuation.finish()
+                return
+            }
+            let keys = ["State:/Network/Global/IPv4", "State:/Network/Global/IPv6",
+                "State:/Network/Global/DNS", "State:/Network/Global/Proxies"]
+            let patterns = ["State:/Network/Service/[^/]+/(DNS|IPv4|IPv6|Proxies)",
+                "State:/Network/Interface/[^/]+/(AirPort|Link|IPv4|IPv6)"]
+            guard SCDynamicStoreSetNotificationKeys(store, keys as CFArray, patterns as CFArray),
+                  SCDynamicStoreSetDispatchQueue(store, self.queue) else {
+                self.continuation.finish()
+                return
+            }
+            self.store = store
+        }
+    }
+
+    func stop() {
+        queue.async {
+            if let store = self.store { SCDynamicStoreSetDispatchQueue(store, nil) }
+            self.store = nil
+        }
     }
 }

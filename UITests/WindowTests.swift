@@ -12,6 +12,7 @@ final class WindowTests: XCTestCase {
         app.buttons["nav-settings"].click()
         tryClick("language-ru", or: "Русский", in: app)
         XCTAssertTrue(app.staticTexts["Внешний вид и язык"].waitForExistence(timeout: 4))
+        attachWindow(app, name: "Settings in Russian")
         for (section, heading) in [
             ("overview", "Обзор"), ("services", "Сервисы"), ("speed", "Проверка скорости"),
             ("diagnostics", "Диагностика"), ("profiles", "Профили соединений"),
@@ -23,6 +24,7 @@ final class WindowTests: XCTestCase {
         app.buttons["nav-settings"].click()
         tryClick("language-en", or: "English", in: app)
         XCTAssertTrue(app.staticTexts["Appearance and language"].waitForExistence(timeout: 4))
+        attachWindow(app, name: "Settings in English")
     }
 
     func testCatalogEditorAndItsValidation() {
@@ -70,10 +72,18 @@ final class WindowTests: XCTestCase {
         else { app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch.click() }
     }
 
+    private func attachWindow(_ app: XCUIApplication, name: String) {
+        let attachment = XCTAttachment(screenshot: app.windows.firstMatch.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
     private func launch() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["--ui-testing", "-AppleLanguages", "(en)"]
         app.launch()
+        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 12), "Main window did not appear.")
         return app
     }
 }

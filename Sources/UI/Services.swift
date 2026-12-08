@@ -21,7 +21,7 @@ struct ServicesView: View {
     private var badgeStates: [UUID: ServiceState] {
         var result: [UUID: ServiceState] = [:]
         for service in model.catalog.services {
-            result[service.id] = model.pendingServiceIDs.contains(service.id) ? .checking : model.state(for: service).state
+            result[service.id] = model.displayState(for: service)
         }
         return result
     }
@@ -169,7 +169,7 @@ struct ServicesView: View {
 
     private func serviceRow(_ service: Service) -> some View {
         let summary = model.state(for: service)
-        let state = model.pendingServiceIDs.contains(service.id) ? ServiceState.checking : summary.state
+        let state = model.displayState(for: service)
         return HStack(spacing: 10) {
             Image(systemName: icon(service.category))
                 .foregroundStyle(Palette.accent).frame(width: 22)
@@ -349,11 +349,11 @@ struct ServiceDetail: View {
 
     var body: some View {
         let summary = model.state(for: service)
-        let live = model.pendingServiceIDs.contains(service.id)
+        let state = model.displayState(for: service)
         VStack(alignment: .leading, spacing: 14) {
             PageTitle(title: service.name, detail: l.category(service.category))
             HStack {
-                StatusLabel(state: live ? .checking : summary.state)
+                StatusLabel(state: state)
                 Spacer()
                 Button(l("generic.edit"), action: edit).disabled(model.running)
                 Button(l("services.check")) { model.start(.mlem, services: [service.id]) }
@@ -364,6 +364,9 @@ struct ServiceDetail: View {
                     ForEach(service.endpoints) { item in KeyValue(name: item.method.rawValue, value: item.url.absoluteString) }
                 }
             } else {
+                if state == .partial && summary.state == .ready {
+                    StatusNote(title: l("services.slowResponses"))
+                }
                 ServiceMetricsBlock(summary: summary)
                 ForEach(summary.probes.suffix(24).reversed()) { ProbeCard(probe: $0) }
             }

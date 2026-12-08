@@ -30,6 +30,7 @@ final class AppModel {
     @ObservationIgnored private var path = PathState()
     @ObservationIgnored private var pathTask: Task<Void, Never>?
     @ObservationIgnored private var snapshotTask: Task<Void, Never>?
+    @ObservationIgnored private var configurationTask: Task<Void, Never>?
     @ObservationIgnored private var monitorTask: Task<Void, Never>?
     @ObservationIgnored private var runTask: Task<Void, Never>?
     @ObservationIgnored private var subscriptions: [NSObjectProtocol] = []
@@ -86,6 +87,12 @@ final class AppModel {
                 guard let self, !Task.isCancelled else { break }
                 self.path = path
                 await refreshSnapshot()
+            }
+        }
+        configurationTask = Task { [weak self, inspector] in
+            for await _ in inspector.configurationChanges() {
+                guard let self, !Task.isCancelled else { break }
+                if !pausedForSleep { await refreshSnapshot() }
             }
         }
         snapshotTask = Task { [weak self] in
@@ -177,6 +184,14 @@ final class AppModel {
             profiles[index].monitor.enabled = enabled
         }
         schedule()
+    }
+
+    func displayState(for service: Service) -> ServiceState {
+        guard !pendingServiceIDs.contains(service.id) else { return .checking }
+        let summary = state(for: service)
+        if summary.state == .ready, let latency = summary.latency.median,
+           latency >= profile.monitor.latencyThreshold { return .partial }
+        return summary.state
     }
 
     func state(for service: Service) -> ServiceSummary {

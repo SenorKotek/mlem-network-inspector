@@ -27,6 +27,8 @@ final class IntegrationTests: XCTestCase {
         try await database.save(current)
         let baselines = try await database.runs(.init(service: probe.serviceID, baselineOnly: true))
         XCTAssertEqual(baselines.first?.baseline, true)
+        let completed = try await database.runs(.init(mode: .mlem, completeMeasurementsOnly: true))
+        XCTAssertEqual(completed.map(\.id), [current.id])
         let blocked = try await database.runs(.init(mode: .speed))
         XCTAssertTrue(blocked.isEmpty)
         let reloaded = try await HistoryStorage(url: url).events()

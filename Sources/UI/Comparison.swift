@@ -91,8 +91,7 @@ struct ComparisonView: View {
         var result: [Run] = []
         for id in ids {
             let recent = await model.history(.init(since: range.start, until: range.end, profile: id,
-                mode: mode, limit: 3))
-                .filter { !$0.cancelled && (mode == .speed ? $0.speed != nil : !$0.probes.isEmpty) }
+                mode: mode, completeMeasurementsOnly: true, limit: 3))
             guard !Task.isCancelled else { return }
             if reference == .latest {
                 if let first = recent.first { result.append(first) }
@@ -100,7 +99,7 @@ struct ComparisonView: View {
                 if recent.count >= 2 { result = Array(recent.prefix(2).reversed()) }
             } else if let current = recent.first {
                 let older = await model.history(.init(since: range.start, until: min(current.started, range.end), profile: id,
-                    mode: mode, baselineOnly: true, limit: 1))
+                    mode: mode, baselineOnly: true, completeMeasurementsOnly: true, limit: 1))
                 if let baseline = older.first { result = [baseline, current] }
             }
         }

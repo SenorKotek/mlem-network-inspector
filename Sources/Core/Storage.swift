@@ -105,6 +105,7 @@ actor HistoryStorage {
         var service: UUID?
         var mode: TestMode?
         var baselineOnly = false
+        var completeMeasurementsOnly = false
         var limit = 500
         var offset = 0
     }
@@ -170,6 +171,11 @@ actor HistoryStorage {
             SELECT value FROM runs WHERE started >= ? AND started < ? AND (? IS NULL OR profile = ?)
             AND (? IS NULL OR EXISTS (SELECT 1 FROM run_services WHERE run_id = runs.id AND service_id = ?))
             AND (? IS NULL OR mode = ?) AND (? = 0 OR baseline = 1)
+            AND (? = 0 OR (
+                json_extract(CAST(value AS TEXT), '$.cancelled') = 0 AND
+                ((mode = 'speed' AND json_type(CAST(value AS TEXT), '$.speed') = 'object')
+                 OR EXISTS (SELECT 1 FROM run_services WHERE run_id = runs.id))
+            ))
             ORDER BY started DESC, id LIMIT ? OFFSET ?
             """) { stmt in
                 sqlite3_bind_double(stmt, 1, filter.since.timeIntervalSince1970)
@@ -187,8 +193,9 @@ actor HistoryStorage {
                     bind(mode.rawValue, to: stmt, column: 8)
                 }
                 sqlite3_bind_int(stmt, 9, filter.baselineOnly ? 1 : 0)
-                sqlite3_bind_int64(stmt, 10, Int64(filter.limit))
-                sqlite3_bind_int64(stmt, 11, Int64(filter.offset))
+                sqlite3_bind_int(stmt, 10, filter.completeMeasurementsOnly ? 1 : 0)
+                sqlite3_bind_int64(stmt, 11, Int64(filter.limit))
+                sqlite3_bind_int64(stmt, 12, Int64(filter.offset))
                 return try rows(stmt, as: Run.self)
             }
     }

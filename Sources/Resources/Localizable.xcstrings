@@ -5069,6 +5069,23 @@
         }
       }
     },
+    "services.slowResponses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The median response time exceeds the profile’s latency threshold."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Медианное время ответа превышает порог задержки профиля."
+          }
+        }
+      }
+    },
     "services.sort": {
       "extractionState": "manual",
       "localizations": {
