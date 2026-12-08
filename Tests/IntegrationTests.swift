@@ -1,10 +1,56 @@
+import AppKit
 import Foundation
 import Network
+import SwiftUI
 import XCTest
 @testable import MlemNetworkInspector
 
 @MainActor
 final class IntegrationTests: XCTestCase {
+    func testHostedAppCreatesMainWindow() async throws {
+        for _ in 0..<20 {
+            if NSApp.windows.contains(where: { $0.title == "Mlem Network Inspector" && $0.isVisible }) {
+                return
+            }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        let windowDescriptions = NSApp.windows.map { "\($0.title) (\($0.isVisible))" }
+        XCTFail("Main window missing. App windows: \(windowDescriptions)")
+    }
+
+    func testBothSettingsLayoutsInCompactWindow() async throws {
+        let model = AppModel(isolated: true)
+        let bounds = NSRect(x: 0, y: 0, width: 545, height: 630)
+        let window = NSWindow(contentRect: bounds, styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        defer { window.close() }
+        var snapshots: [Data] = []
+
+        for language in [AppLanguage.en, .ru] {
+            model.preferences.language = language
+            let content = SettingsView()
+                .environment(model)
+                .environment(\.locale, model.l.locale)
+            let hosting = NSHostingView(rootView: content)
+            hosting.frame = bounds
+            window.contentView = hosting
+            window.makeKeyAndOrderFront(nil)
+            try await Task.sleep(for: .milliseconds(150))
+            hosting.layoutSubtreeIfNeeded()
+            hosting.displayIfNeeded()
+            let image = try XCTUnwrap(hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds))
+            hosting.cacheDisplay(in: hosting.bounds, to: image)
+            let bytes = try XCTUnwrap(image.representation(using: .png, properties: [:]))
+            XCTAssertGreaterThan(bytes.count, 10_000, "Expected window content in \(language.rawValue).")
+            snapshots.append(bytes)
+            let attachment = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.png")
+            attachment.name = "Settings window (\(language.rawValue))"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        XCTAssertNotEqual(snapshots.first, snapshots.last)
+    }
+
     func testScopedHistoryPruneAndDelete() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
