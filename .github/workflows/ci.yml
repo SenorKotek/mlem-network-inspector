@@ -1,0 +1,34 @@
+name: macOS checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mlem-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - run: xcodebuild -version
+      - name: Validate translations and run tests
+        run: scripts/build.sh test
+      - name: Build and verify Release
+        run: scripts/build.sh release
+      - name: Collect test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: macos-test-results
+          path: build/tests/*.xcresult
+          if-no-files-found: ignore
+          retention-days: 7

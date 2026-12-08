@@ -1,0 +1,659 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1117B78AF3F672835E6988D7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FF0B49A670A42014E90E05F2 /* Assets.xcassets */; };
+		2424FC1ECB5D676A6CCFE7E5 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CA7A95F69459DE43269DE1 /* Components.swift */; };
+		2AA48C1ECC4C53D5176DF3FE /* Services.swift in Sources */ = {isa = PBXBuildFile; fileRef = F82267AC923129F769AD5299 /* Services.swift */; };
+		2FD132A8A8385D8F1CA660D9 /* WindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58A467807816D5E39F189E1B /* WindowTests.swift */; };
+		31EF08627C19A876A4EAB627 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A643A6556D0D11430C465058 /* Localizable.xcstrings */; };
+		3387BD24B116EE5B87F0DC13 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC683EA05B3DC09A53FD8639 /* App.swift */; };
+		4E81D163A7F2E5F6712B3951 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5595E700AEDC8CBA0A697F96 /* Diagnostics.swift */; };
+		644383CD455F4849D833A582 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 25086F20BB7878CEF2FFF991 /* libsqlite3.tbd */; };
+		6858C5AFC863005C2E53B721 /* PacketLoss.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858F7993FF982FD74F1E2581 /* PacketLoss.swift */; };
+		6A683E03929395EE91237831 /* Profiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9501F03549797BDBF3A87E86 /* Profiles.swift */; };
+		7F4518BA1CF86DA70A0CBDF6 /* NetworkInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC1F31734BE9A5CA796D44C /* NetworkInspector.swift */; };
+		8CF2172629B605315CB7B3AB /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294D3B7ED63FF8B9BA275D33 /* Localization.swift */; };
+		92CF96E2665AE56D5F26213B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C56F09A536DDD0FD550A2CBA /* Models.swift */; };
+		9D860F69C463F68F590E4D61 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFCBBA069954C3E3D7751F0 /* History.swift */; };
+		A1808F45249B6159707402AA /* Overview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20294C7A2A59C1ACA238E2B6 /* Overview.swift */; };
+		AE473A061824693941884685 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = E85E36BB567AF0ACA27EECE2 /* Storage.swift */; };
+		B4B031AFA203BD3DEB67FB99 /* Comparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = B526EDF3E78D40067DD02193 /* Comparison.swift */; };
+		C54CE7D343C59F27DE5E8485 /* IntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E603D86C69155827911D26C4 /* IntegrationTests.swift */; };
+		CD83E9507487B0F69351F8E0 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BE700CCB93A814F54CE325 /* AppModel.swift */; };
+		D21EFB7AA93AEFA5F4DA9D15 /* CoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 049F397E9B52594EF3B94325 /* CoreTests.swift */; };
+		D2917B3B1BFD08338A667C2E /* Exports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DAD588FCD33B87C740E06A5 /* Exports.swift */; };
+		D32A7BCB5CF26AD76B1FB6F9 /* HTTP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1867B9D189BD418325DDBB64 /* HTTP.swift */; };
+		D9ECA3C5F299729BD794EA06 /* Integrity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E476D3D618A593995659C2B /* Integrity.swift */; };
+		DD40F396C918A754B9952621 /* ServiceCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 8735B6667A8C2F14DAB5723F /* ServiceCatalog.json */; };
+		E2533808FBBE1918142ABE57 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8AC23A43AF857ECEA6DCFA0 /* Settings.swift */; };
+		EA82CF76F4E558C9BA528E9F /* Speed.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1FEC0545BF6A24A036765D2 /* Speed.swift */; };
+		FE62AE3333BD74160F2E9936 /* Measurements.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26971CEBC2F439AD1B7C8E74 /* Measurements.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6A8F02C6423797F6ECB40BEA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9BA5D40503CE93437469721C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9606E612F65862155BD8EA4D;
+			remoteInfo = MlemNetworkInspector;
+		};
+		F7F5A9951202C996FF1ABE21 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9BA5D40503CE93437469721C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9606E612F65862155BD8EA4D;
+			remoteInfo = MlemNetworkInspector;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		049F397E9B52594EF3B94325 /* CoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreTests.swift; sourceTree = "<group>"; };
+		1867B9D189BD418325DDBB64 /* HTTP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTP.swift; sourceTree = "<group>"; };
+		1A4057CADD58A83E6C2AEC6F /* MlemTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MlemTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		20294C7A2A59C1ACA238E2B6 /* Overview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Overview.swift; sourceTree = "<group>"; };
+		23CA7A95F69459DE43269DE1 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		25086F20BB7878CEF2FFF991 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+		26971CEBC2F439AD1B7C8E74 /* Measurements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Measurements.swift; sourceTree = "<group>"; };
+		294D3B7ED63FF8B9BA275D33 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		2DAD588FCD33B87C740E06A5 /* Exports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exports.swift; sourceTree = "<group>"; };
+		2F6CF8BE2484184E0545E82D /* MlemUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MlemUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C9A84EEE327D10F4AFE914C /* MlemNetworkInspector.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MlemNetworkInspector.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5595E700AEDC8CBA0A697F96 /* Diagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics.swift; sourceTree = "<group>"; };
+		58A467807816D5E39F189E1B /* WindowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowTests.swift; sourceTree = "<group>"; };
+		6BFCBBA069954C3E3D7751F0 /* History.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = History.swift; sourceTree = "<group>"; };
+		75BE700CCB93A814F54CE325 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		858F7993FF982FD74F1E2581 /* PacketLoss.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketLoss.swift; sourceTree = "<group>"; };
+		8735B6667A8C2F14DAB5723F /* ServiceCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ServiceCatalog.json; sourceTree = "<group>"; };
+		9501F03549797BDBF3A87E86 /* Profiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profiles.swift; sourceTree = "<group>"; };
+		9E476D3D618A593995659C2B /* Integrity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Integrity.swift; sourceTree = "<group>"; };
+		9FC1F31734BE9A5CA796D44C /* NetworkInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkInspector.swift; sourceTree = "<group>"; };
+		A643A6556D0D11430C465058 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		AC683EA05B3DC09A53FD8639 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		B526EDF3E78D40067DD02193 /* Comparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Comparison.swift; sourceTree = "<group>"; };
+		B8AC23A43AF857ECEA6DCFA0 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		C56F09A536DDD0FD550A2CBA /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		D1FEC0545BF6A24A036765D2 /* Speed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speed.swift; sourceTree = "<group>"; };
+		E603D86C69155827911D26C4 /* IntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationTests.swift; sourceTree = "<group>"; };
+		E85E36BB567AF0ACA27EECE2 /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
+		F82267AC923129F769AD5299 /* Services.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services.swift; sourceTree = "<group>"; };
+		FF0B49A670A42014E90E05F2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6B2BF047E7D227282547C7D5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				644383CD455F4849D833A582 /* libsqlite3.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1AABD13549045AD8015E23BF /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				AC683EA05B3DC09A53FD8639 /* App.swift */,
+				75BE700CCB93A814F54CE325 /* AppModel.swift */,
+				B526EDF3E78D40067DD02193 /* Comparison.swift */,
+				23CA7A95F69459DE43269DE1 /* Components.swift */,
+				5595E700AEDC8CBA0A697F96 /* Diagnostics.swift */,
+				6BFCBBA069954C3E3D7751F0 /* History.swift */,
+				294D3B7ED63FF8B9BA275D33 /* Localization.swift */,
+				20294C7A2A59C1ACA238E2B6 /* Overview.swift */,
+				9501F03549797BDBF3A87E86 /* Profiles.swift */,
+				F82267AC923129F769AD5299 /* Services.swift */,
+				B8AC23A43AF857ECEA6DCFA0 /* Settings.swift */,
+				D1FEC0545BF6A24A036765D2 /* Speed.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		8C99F50A33C29FFA307B3002 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				2DAD588FCD33B87C740E06A5 /* Exports.swift */,
+				1867B9D189BD418325DDBB64 /* HTTP.swift */,
+				9E476D3D618A593995659C2B /* Integrity.swift */,
+				26971CEBC2F439AD1B7C8E74 /* Measurements.swift */,
+				C56F09A536DDD0FD550A2CBA /* Models.swift */,
+				9FC1F31734BE9A5CA796D44C /* NetworkInspector.swift */,
+				858F7993FF982FD74F1E2581 /* PacketLoss.swift */,
+				E85E36BB567AF0ACA27EECE2 /* Storage.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		90CBC56C4F489C25754C59D4 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				25086F20BB7878CEF2FFF991 /* libsqlite3.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		916A4F983EF2381864AD7BDB /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				58A467807816D5E39F189E1B /* WindowTests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		A2513A4767D51EDF32AE426E = {
+			isa = PBXGroup;
+			children = (
+				D99C9EE0D89D188F861ED3FC /* Sources */,
+				A5F9E7149F589A4E89979001 /* Tests */,
+				916A4F983EF2381864AD7BDB /* UITests */,
+				90CBC56C4F489C25754C59D4 /* Frameworks */,
+				AEEF2002494F577A0C3C2726 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A5F9E7149F589A4E89979001 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				049F397E9B52594EF3B94325 /* CoreTests.swift */,
+				E603D86C69155827911D26C4 /* IntegrationTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		A7FC848F83153602EB1C73A1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FF0B49A670A42014E90E05F2 /* Assets.xcassets */,
+				A643A6556D0D11430C465058 /* Localizable.xcstrings */,
+				8735B6667A8C2F14DAB5723F /* ServiceCatalog.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AEEF2002494F577A0C3C2726 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4C9A84EEE327D10F4AFE914C /* MlemNetworkInspector.app */,
+				1A4057CADD58A83E6C2AEC6F /* MlemTests.xctest */,
+				2F6CF8BE2484184E0545E82D /* MlemUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D99C9EE0D89D188F861ED3FC /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				8C99F50A33C29FFA307B3002 /* Core */,
+				A7FC848F83153602EB1C73A1 /* Resources */,
+				1AABD13549045AD8015E23BF /* UI */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8903CD82B18484A0E4C8367A /* MlemTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D12B86AEB728BE479E48611 /* Build configuration list for PBXNativeTarget "MlemTests" */;
+			buildPhases = (
+				D38C0408B3526A27D30EB054 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B36C61AD126C7B32AB7FA32C /* PBXTargetDependency */,
+			);
+			name = MlemTests;
+			packageProductDependencies = (
+			);
+			productName = MlemTests;
+			productReference = 1A4057CADD58A83E6C2AEC6F /* MlemTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9606E612F65862155BD8EA4D /* MlemNetworkInspector */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47E0137BBEA14220F6566F3C /* Build configuration list for PBXNativeTarget "MlemNetworkInspector" */;
+			buildPhases = (
+				BBA7503D3FDCEACB090EACFF /* Sources */,
+				A0EC7F9575223C0618B6AC8F /* Resources */,
+				6B2BF047E7D227282547C7D5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MlemNetworkInspector;
+			packageProductDependencies = (
+			);
+			productName = MlemNetworkInspector;
+			productReference = 4C9A84EEE327D10F4AFE914C /* MlemNetworkInspector.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A92B4AC04E3EF2F694C741CF /* MlemUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0D276FAB0FD14D74FDD88C6 /* Build configuration list for PBXNativeTarget "MlemUITests" */;
+			buildPhases = (
+				F77020885E5C2932B2C34F05 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				00E210CCD9469DD2DB40DB41 /* PBXTargetDependency */,
+			);
+			name = MlemUITests;
+			packageProductDependencies = (
+			);
+			productName = MlemUITests;
+			productReference = 2F6CF8BE2484184E0545E82D /* MlemUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9BA5D40503CE93437469721C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					8903CD82B18484A0E4C8367A = {
+						ProvisioningStyle = Automatic;
+					};
+					9606E612F65862155BD8EA4D = {
+						ProvisioningStyle = Automatic;
+					};
+					A92B4AC04E3EF2F694C741CF = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 9606E612F65862155BD8EA4D;
+					};
+				};
+			};
+			buildConfigurationList = 3085ABC2B6F1C19CA32A8878 /* Build configuration list for PBXProject "MlemNetworkInspector" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				ru,
+			);
+			mainGroup = A2513A4767D51EDF32AE426E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AEEF2002494F577A0C3C2726 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9606E612F65862155BD8EA4D /* MlemNetworkInspector */,
+				8903CD82B18484A0E4C8367A /* MlemTests */,
+				A92B4AC04E3EF2F694C741CF /* MlemUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0EC7F9575223C0618B6AC8F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1117B78AF3F672835E6988D7 /* Assets.xcassets in Resources */,
+				31EF08627C19A876A4EAB627 /* Localizable.xcstrings in Resources */,
+				DD40F396C918A754B9952621 /* ServiceCatalog.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BBA7503D3FDCEACB090EACFF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3387BD24B116EE5B87F0DC13 /* App.swift in Sources */,
+				CD83E9507487B0F69351F8E0 /* AppModel.swift in Sources */,
+				B4B031AFA203BD3DEB67FB99 /* Comparison.swift in Sources */,
+				2424FC1ECB5D676A6CCFE7E5 /* Components.swift in Sources */,
+				4E81D163A7F2E5F6712B3951 /* Diagnostics.swift in Sources */,
+				D2917B3B1BFD08338A667C2E /* Exports.swift in Sources */,
+				D32A7BCB5CF26AD76B1FB6F9 /* HTTP.swift in Sources */,
+				9D860F69C463F68F590E4D61 /* History.swift in Sources */,
+				D9ECA3C5F299729BD794EA06 /* Integrity.swift in Sources */,
+				8CF2172629B605315CB7B3AB /* Localization.swift in Sources */,
+				FE62AE3333BD74160F2E9936 /* Measurements.swift in Sources */,
+				92CF96E2665AE56D5F26213B /* Models.swift in Sources */,
+				7F4518BA1CF86DA70A0CBDF6 /* NetworkInspector.swift in Sources */,
+				A1808F45249B6159707402AA /* Overview.swift in Sources */,
+				6858C5AFC863005C2E53B721 /* PacketLoss.swift in Sources */,
+				6A683E03929395EE91237831 /* Profiles.swift in Sources */,
+				2AA48C1ECC4C53D5176DF3FE /* Services.swift in Sources */,
+				E2533808FBBE1918142ABE57 /* Settings.swift in Sources */,
+				EA82CF76F4E558C9BA528E9F /* Speed.swift in Sources */,
+				AE473A061824693941884685 /* Storage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D38C0408B3526A27D30EB054 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D21EFB7AA93AEFA5F4DA9D15 /* CoreTests.swift in Sources */,
+				C54CE7D343C59F27DE5E8485 /* IntegrationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F77020885E5C2932B2C34F05 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2FD132A8A8385D8F1CA660D9 /* WindowTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		00E210CCD9469DD2DB40DB41 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9606E612F65862155BD8EA4D /* MlemNetworkInspector */;
+			targetProxy = 6A8F02C6423797F6ECB40BEA /* PBXContainerItemProxy */;
+		};
+		B36C61AD126C7B32AB7FA32C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9606E612F65862155BD8EA4D /* MlemNetworkInspector */;
+			targetProxy = F7F5A9951202C996FF1ABE21 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		01AA6E45B9667C61A7324761 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		046D3AF7E33DD6E86B8F86B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mlem Network Inspector";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.senorkotek.mlem-network-inspector";
+				PRODUCT_MODULE_NAME = MlemNetworkInspector;
+				PRODUCT_NAME = "Mlem Network Inspector";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		04F3ED5AC4BBDC9A87192B00 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.senorkotek.MlemUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = MlemNetworkInspector;
+			};
+			name = Release;
+		};
+		4C54DFE0E3B4BCA587282221 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.senorkotek.MlemTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mlem Network Inspector.app/Contents/MacOS/Mlem Network Inspector";
+			};
+			name = Debug;
+		};
+		71D9A33D2EE4BC4127E4D940 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.senorkotek.MlemTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mlem Network Inspector.app/Contents/MacOS/Mlem Network Inspector";
+			};
+			name = Release;
+		};
+		8A755A240500F473E3FB2E9E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.senorkotek.MlemUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = MlemNetworkInspector;
+			};
+			name = Debug;
+		};
+		9F001FD371CEE5376FD60644 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B9D08AAC6E59B40430575A9F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mlem Network Inspector";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.senorkotek.mlem-network-inspector";
+				PRODUCT_MODULE_NAME = MlemNetworkInspector;
+				PRODUCT_NAME = "Mlem Network Inspector";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0D12B86AEB728BE479E48611 /* Build configuration list for PBXNativeTarget "MlemTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C54DFE0E3B4BCA587282221 /* Debug */,
+				71D9A33D2EE4BC4127E4D940 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3085ABC2B6F1C19CA32A8878 /* Build configuration list for PBXProject "MlemNetworkInspector" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9F001FD371CEE5376FD60644 /* Debug */,
+				01AA6E45B9667C61A7324761 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		47E0137BBEA14220F6566F3C /* Build configuration list for PBXNativeTarget "MlemNetworkInspector" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				046D3AF7E33DD6E86B8F86B4 /* Debug */,
+				B9D08AAC6E59B40430575A9F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B0D276FAB0FD14D74FDD88C6 /* Build configuration list for PBXNativeTarget "MlemUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A755A240500F473E3FB2E9E /* Debug */,
+				04F3ED5AC4BBDC9A87192B00 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9BA5D40503CE93437469721C /* Project object */;
+}

@@ -1,0 +1,1129 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "id": "50F14F73-14A7-5E9B-AD6B-F64456448F62",
+      "name": "ChatGPT",
+      "category": "ai",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "C9512368-36E2-56CB-9AB5-17C3DF4D8936",
+          "url": "https://chatgpt.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "63D497A5-7EC7-52B9-BD0A-E2CBF5A8EC1F",
+      "name": "OpenAI API",
+      "category": "ai",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "C9E2806A-FF17-54BF-BFA1-010690C9098E",
+          "url": "https://api.openai.com/v1/models",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "6F9DE2BA-E08E-57E8-90A8-9D4D29C8C86A",
+      "name": "Claude",
+      "category": "ai",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "CC4F88A6-E10D-5693-810C-9F5B11D0E909",
+          "url": "https://claude.ai",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "7F2CFC7E-532A-50BA-8342-81B04FD3607A",
+      "name": "Gemini",
+      "category": "ai",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "BDECBA7C-F3E4-51AD-B334-0603444863BF",
+          "url": "https://gemini.google.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "E524C6DC-E780-586B-95B6-B1A40B96E6D5",
+      "name": "Perplexity",
+      "category": "ai",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "AA7330AB-1871-5D58-8D8E-819C294AB7D7",
+          "url": "https://www.perplexity.ai",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "DC5294CB-581C-5F57-B38E-2A5773F2228D",
+      "name": "Grok",
+      "category": "ai",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "BB4DBE19-0DF9-5C53-B889-5180DA088F7F",
+          "url": "https://grok.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "BF3C430F-A143-5BEB-9F2A-0FB6E35BE8C6",
+      "name": "Discord",
+      "category": "social",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "CB359DE6-2B07-5CDF-8366-D98C1BD2BD12",
+          "url": "https://discord.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        },
+        {
+          "id": "F990A4EF-8003-5482-9CD5-9C1693A4A26C",
+          "url": "https://discord.com/api/v10/gateway",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "0621F55B-8651-5BA2-92AD-D064B1032115",
+      "name": "Telegram",
+      "category": "social",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "5A26E480-21F4-5A44-A392-99F4121D6789",
+          "url": "https://telegram.org",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        },
+        {
+          "id": "9D1E43E5-185F-53ED-BAF6-4F2DB5A8D9FC",
+          "url": "https://web.telegram.org",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "F7374E56-6671-5928-B2C2-42896BD5A987",
+      "name": "Instagram",
+      "category": "social",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "6F6BED4F-848C-58FB-8303-4DE240A405EC",
+          "url": "https://www.instagram.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "12D9F94E-3D6C-5555-B1C6-62854CC9F810",
+      "name": "Facebook",
+      "category": "social",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "593BC000-B0DB-53F7-B0CE-835E0A8F29E4",
+          "url": "https://www.facebook.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "55690FA8-78DE-5055-9C50-8359DB3A3970",
+      "name": "X",
+      "category": "social",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "47077BDC-9177-5E7F-8725-A9D7B5AACE47",
+          "url": "https://x.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "E7CCC7F8-E8D9-598D-9826-DB60218D0DE6",
+      "name": "Reddit",
+      "category": "social",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "993D2737-8B6B-54C3-BFC3-7171352B1D34",
+          "url": "https://www.reddit.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "0FF24D54-BB6F-5B53-B25D-27A33022FA72",
+      "name": "WhatsApp",
+      "category": "social",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "B8E4131B-3E4C-55DC-AA36-1368103DB0A3",
+          "url": "https://www.whatsapp.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "9EEBA2B4-0334-5287-A536-0955B28A6B6C",
+      "name": "YouTube",
+      "category": "media",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "83C12E5F-D7E6-5E7D-B510-BE5ADB5D7D70",
+          "url": "https://www.youtube.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        },
+        {
+          "id": "9568744A-4A5B-5E0A-9851-6D08E9EFC266",
+          "url": "https://i.ytimg.com/generate_204",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "ED662434-3857-5BCD-808F-929186A5EB45",
+      "name": "Spotify",
+      "category": "media",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "29642E58-80B7-5086-81E1-868EDF8070D2",
+          "url": "https://open.spotify.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "69849594-203D-5914-8F35-E2FC5681C871",
+      "name": "Twitch",
+      "category": "media",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "21ED8E1B-FDE9-5F73-8E43-7988CA875620",
+          "url": "https://www.twitch.tv",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "5CBAEBB5-D4BD-59D9-96EE-AAF7E63BFE3E",
+      "name": "Netflix",
+      "category": "media",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "A7797E48-6736-5CF1-8758-2338FB864ACB",
+          "url": "https://www.netflix.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "288CA0C6-5865-5F5D-A466-B8516E6D632A",
+      "name": "SoundCloud",
+      "category": "media",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "6637479A-2211-5B9D-AAEC-3AB15B378361",
+          "url": "https://soundcloud.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "E92F867D-F2F9-5849-965C-AF6194B6FC9E",
+      "name": "TikTok",
+      "category": "media",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "1511FB9B-EBCD-5EED-8B24-3EF943ECB826",
+          "url": "https://www.tiktok.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "3B5C0722-1C83-5CC0-B8B6-0C5D537563A3",
+      "name": "Steam",
+      "category": "games",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "B8F2E7A2-1FBC-5337-8DE9-0423E107724B",
+          "url": "https://store.steampowered.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        },
+        {
+          "id": "C6475726-9267-5F01-9E29-B7BED57A616F",
+          "url": "https://steamcommunity.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "33F596AB-CB6B-5113-849E-0CB6D2A6AEAA",
+      "name": "PlayStation Network",
+      "category": "games",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "02BBBBC3-B50F-513C-A492-EC4DC29D2A13",
+          "url": "https://status.playstation.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "9A706A30-D8F9-5447-AB00-DA9730A14F2C",
+      "name": "Xbox Network",
+      "category": "games",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "EF0B528A-395F-5100-B257-2152FE12579B",
+          "url": "https://www.xbox.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        },
+        {
+          "id": "4DD8341F-CE80-55C5-81A6-ACCD6715A6EE",
+          "url": "https://support.xbox.com/xbox-live-status",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "F37BE5F6-C62F-56E2-82A2-1DEE4B788A5A",
+      "name": "Nintendo",
+      "category": "games",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "5801991D-7B88-5E59-A359-02D63CD6B1D0",
+          "url": "https://www.nintendo.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "9E514F61-1A15-5295-A317-45E331AF03C8",
+      "name": "Epic Games",
+      "category": "games",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "DB95C9BF-4318-5A5C-8E81-A8AB18C92802",
+          "url": "https://store.epicgames.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "79E51F61-8D03-5500-AAD8-5CD753F75CD9",
+      "name": "Battle.net",
+      "category": "games",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "FF89A0BA-364E-5E98-8C06-82902E39B333",
+          "url": "https://battle.net",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "BF947188-3BE7-5C4B-B7D1-A6A7494FC833",
+      "name": "HoYoLAB",
+      "category": "games",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "53DA83C6-BDE3-54C7-9366-60CC9D08CD01",
+          "url": "https://www.hoyolab.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "A08E1BC3-FFB6-546B-9F13-9970E0E7086B",
+      "name": "HoYoverse",
+      "category": "games",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "A3DEFA74-5EF3-5288-9ACD-5FF7341AD8A3",
+          "url": "https://www.hoyoverse.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "36AC92AA-B8EA-522E-BE4E-F2A32D06E58E",
+      "name": "GitHub",
+      "category": "dev",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "1909128F-AE83-54D2-B211-C97850378D9F",
+          "url": "https://github.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        },
+        {
+          "id": "1ED33164-849D-5A33-86F4-6BBF2B665E97",
+          "url": "https://api.github.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "A1048097-5B20-5BB7-8174-BCED0BAFB25F",
+      "name": "GitLab",
+      "category": "dev",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "4F08979D-C77B-5530-BF9D-1CE7A4B4B13D",
+          "url": "https://gitlab.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "802D7186-6A2D-5110-AC09-AE68AB911D26",
+      "name": "Cloudflare",
+      "category": "dev",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "A0135338-64A3-5E5A-8060-ADF5031B0DB6",
+          "url": "https://www.cloudflare.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "CD3B84A6-B7D4-5BA2-BF57-0B2CE5D2C05E",
+      "name": "Docker Hub",
+      "category": "dev",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "99482B66-F15C-5C3F-8659-C097AB19D4FC",
+          "url": "https://hub.docker.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        },
+        {
+          "id": "E14CDA3A-8DC2-5233-A927-0BE2C68D7553",
+          "url": "https://registry-1.docker.io/v2/",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "F7F4A392-83E1-54D9-95C4-8CEB7A0567FF",
+      "name": "npm",
+      "category": "dev",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "2E387EDA-8950-548E-B18B-3D0CC4FAB808",
+          "url": "https://www.npmjs.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        },
+        {
+          "id": "2520D706-ACE4-5AC7-A3F5-37E1069E1A4C",
+          "url": "https://registry.npmjs.org/-/ping",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "7551F8A8-643E-5FF7-AC2C-84228C30B50C",
+      "name": "Apple Services",
+      "category": "dev",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "832D3ACA-62C0-522F-95AA-72ADEE360E74",
+          "url": "https://www.apple.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        },
+        {
+          "id": "E1FB032C-BF21-51DE-A757-D67AE89A586F",
+          "url": "https://www.apple.com/support/systemstatus/",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "F59701D5-47A9-5F98-A340-5E67370547ED",
+      "name": "Google Services",
+      "category": "dev",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "15CD4D74-F1F3-5C81-81C5-F8DB44E9F741",
+          "url": "https://www.google.com/generate_204",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "6BBE3515-2A3E-5586-8C8B-EB324D925B7D",
+      "name": "Microsoft Services",
+      "category": "dev",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "BCADAA0C-E34F-5622-B870-AFD217A81F27",
+          "url": "https://www.microsoft.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "973262BD-8B6D-5DCE-A95C-087727131143",
+      "name": "Яндекс",
+      "category": "regional",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "20198220-B194-5812-A43A-064A9116DBD6",
+          "url": "https://ya.ru",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "A3D2FA9F-912C-539C-B70F-856A877F859E",
+      "name": "VK",
+      "category": "regional",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "9654F3D2-9415-5696-8D56-F53BA23671D9",
+          "url": "https://vk.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "190E0340-C5F9-5277-A794-B0066CD89ED0",
+      "name": "Госуслуги",
+      "category": "regional",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "F65F9C3B-1C65-5D73-9FE3-B5434D7DEDF2",
+          "url": "https://www.gosuslugi.ru",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "E89EBF62-49E2-5867-BA68-D338C8B42C8F",
+      "name": "RuTracker",
+      "category": "regional",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "07BF0EA0-8DB1-5DB3-8FBD-E23959A1E044",
+          "url": "https://rutracker.org",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "202A148F-C544-52D0-94E1-9762694853A5",
+      "name": "Ozon",
+      "category": "regional",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "3A77742D-FCA2-569F-88D7-239266881386",
+          "url": "https://www.ozon.ru",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "1E11411E-E9FA-5BEE-8602-246180DF0D25",
+      "name": "Wildberries",
+      "category": "regional",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "9081E027-8739-5C6D-B40B-5C1AA05FC7DD",
+          "url": "https://www.wildberries.ru",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "938465D8-3A46-5CCC-91D3-DB2CCF820A96",
+      "name": "Amazon",
+      "category": "regional",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "1B71FB1A-6D75-5FB8-AF79-CD24870E8BD1",
+          "url": "https://www.amazon.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    },
+    {
+      "id": "17161F7E-6828-5C88-94BE-0AC35A453BC8",
+      "name": "AliExpress",
+      "category": "regional",
+      "enabled": true,
+      "endpoints": [
+        {
+          "id": "1D0A493F-37EA-577F-A4D5-D2485F1679BA",
+          "url": "https://www.aliexpress.com",
+          "expected": [
+            200,
+            204,
+            301,
+            302,
+            307,
+            308
+          ],
+          "timeout": 8,
+          "method": "HEAD",
+          "followRedirects": false
+        }
+      ]
+    }
+  ]
+}

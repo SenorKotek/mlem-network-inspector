@@ -1,0 +1,5 @@
+# Contributing / Участие в разработке
+
+Use the included Xcode project. After changing files or targets, regenerate it with `xcodegen generate` and commit the project diff. Run `scripts/build.sh test` and `scripts/build.sh release`. Keep network operations cancellable, cap external traffic, and use only read-only probes. Add English and Russian translations together in the String Catalog. Run diagnostics against local fixtures when possible. Never commit user data, credentials, real network captures, history databases or exported settings.
+
+Используйте проект Xcode из репозитория. При добавлении файлов или изменении целей выполните `xcodegen generate` и зафиксируйте обновлённый проект. Запустите `scripts/build.sh test` и `scripts/build.sh release`. Сетевые операции должны поддерживать отмену и ограничения трафика. Используйте диагностические запросы, не меняющие настройки сети. Добавляйте английские и русские строки вместе. Для проверок предпочитайте локальные тестовые данные. Не сохраняйте в Git пользовательские данные, пароли, реальные сетевые дампы, базы истории и экспортированные настройки.
