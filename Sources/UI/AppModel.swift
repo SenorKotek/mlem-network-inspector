@@ -306,11 +306,18 @@ final class AppModel {
         let endpoints = services.reduce(0) { $0 + $1.endpoints.count }
         let rateLimitedInterval = Int(ceil(Double(endpoints) * 60 / 48))
         var previousRound: Run?
+        var roundNumber = 0
         while clock.now < deadline, !Task.isCancelled {
             let began = clock.now
             let previousCount = liveRun?.probes.count ?? 0
             pendingServiceIDs = Set(services.map(\.id))
-            await checker.check(services, deep: false) { [weak self] probe in await self?.record(probe) }
+            let measuredRound = roundNumber
+            await checker.check(services, deep: false) { [weak self] sample in
+                var sample = sample
+                sample.round = measuredRound
+                await self?.record(sample)
+            }
+            roundNumber += 1
             if var round = liveRun, !Task.isCancelled {
                 round.probes = Array(round.probes.dropFirst(previousCount))
                 if let previousRound {
@@ -404,7 +411,8 @@ final class AppModel {
                 if was >= threshold && isNow < threshold { kinds.append(.normalLatency) }
             }
             for kind in kinds {
-                let event = NetworkEvent(date: Date(), kind: kind, serviceID: service, serviceName: probes.first?.serviceName)
+                let event = NetworkEvent(date: Date(), kind: kind, serviceID: service,
+                    serviceName: probes.first?.serviceName, profileID: profile.id)
                 events.append(event)
                 await notify(event, profile: profile)
             }
@@ -414,7 +422,10 @@ final class AppModel {
 
     private func recordEvent(_ event: NetworkEvent) async {
         guard !clearing else { return }
+        var event = event
+        event.profileID = profile.id
         do { try await storage.saveEvent(event) } catch { report(error, key: "error.history") }
+        guard !clearing else { return }
         events.insert(event, at: 0)
         if events.count > 500 { events.removeLast(events.count - 500) }
         liveRun?.events.append(event)

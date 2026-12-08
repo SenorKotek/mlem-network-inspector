@@ -289,6 +289,7 @@ struct Probe: Codable, Identifiable, Sendable {
     var metrics: HTTPMetrics
     var failure: DiagnosticFailure?
     var families: [FamilyCheck] = []
+    var round: Int?
 }
 
 struct ThroughputSample: Codable, Identifiable, Sendable {
@@ -386,6 +387,7 @@ struct NetworkEvent: Codable, Identifiable, Sendable {
     var kind: Kind
     var serviceID: UUID?
     var serviceName: String?
+    var profileID: UUID?
     enum Kind: String, Codable, Sendable {
         case configuration, ipChanged, wentDown, recovered, slow, normalLatency, slept, woke
     }

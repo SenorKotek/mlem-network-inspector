@@ -193,3 +193,32 @@ struct TimeChart: View {
         }
     }
 }
+
+struct RunTimeline: View {
+    @Environment(AppModel.self) private var model
+    let probes: [Probe]
+    private var l: Localization { model.l }
+
+    var body: some View {
+        let rounds = Dictionary(grouping: probes.filter { $0.round != nil }, by: { $0.round ?? 0 })
+        let summaries = rounds.sorted { $0.key < $1.key }.compactMap { _, probes in
+            probes.map(\.date).min().map { ($0, ServiceSummary(probes: probes)) }
+        }
+        let medians = summaries.compactMap { time, stats in
+            stats.latency.median.map { ChartPoint(time: time, value: $0) }
+        }
+        let availability = summaries.compactMap { time, stats in
+            stats.success.map { ChartPoint(time: time, value: 100 * $0) }
+        }
+        return Card(title: l("history.runTimeline"), icon: "waveform.path.ecg") {
+            if summaries.isEmpty {
+                StatusNote(title: l("history.noMeasurements"))
+            } else {
+                Text(l("metric.median")).font(.callout.weight(.medium))
+                TimeChart(points: medians, name: l("metric.median"), units: l("unit.ms"))
+                Text(l("metric.success")).font(.callout.weight(.medium))
+                TimeChart(points: availability, name: l("metric.success"), units: "%", color: Palette.ok, ceiling: 100)
+            }
+        }
+    }
+}

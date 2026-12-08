@@ -2075,6 +2075,23 @@
         }
       }
     },
+    "history.runTimeline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measurements during this test"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Измерения в ходе теста"
+          }
+        }
+      }
+    },
     "history.runs": {
       "extractionState": "manual",
       "localizations": {

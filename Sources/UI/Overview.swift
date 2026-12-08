@@ -11,6 +11,7 @@ struct OverviewView: View {
             hero
             modes
             stats
+            if let run = model.liveRun, run.mode == .derp { RunTimeline(probes: run.probes) }
             HStack(alignment: .top, spacing: 14) {
                 activity
                 lastSpeed

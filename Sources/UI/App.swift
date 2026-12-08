@@ -26,15 +26,17 @@ struct MlemApplication: App {
     @State private var section = AppSection.overview
 
     var body: some Scene {
-        Window("Mlem Network Inspector", id: "main") {
+        WindowGroup("Mlem Network Inspector", id: "main") {
             MainWindow(section: $section)
                 .environment(model)
                 .environment(\.locale, model.l.locale)
                 .preferredColorScheme(scheme)
                 .task { model.startApplication() }
         }
-        .defaultSize(width: 1180, height: 800)
+        .defaultSize(width: 1100, height: 730)
+        .defaultLaunchBehavior(.presented)
         .commands {
+            CommandGroup(replacing: .newItem) {}
             CommandGroup(after: .appSettings) {
                 Button(model.l("section.settings")) { section = .settings }
                     .keyboardShortcut(",", modifiers: .command)
@@ -222,7 +224,11 @@ private struct MenuBarContent: View {
     private func show(_ destination: AppSection) {
         model.startApplication()
         section = destination
-        openWindow(id: "main")
+        if let window = NSApp.windows.first(where: { $0.title == "Mlem Network Inspector" && $0.isVisible }) {
+            window.makeKeyAndOrderFront(nil)
+        } else {
+            openWindow(id: "main")
+        }
         NSApp.activate()
     }
 }

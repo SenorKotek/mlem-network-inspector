@@ -262,7 +262,8 @@ struct HistoryView: View {
 
     private var filteredEvents: [NetworkEvent] {
         let fromRuns = runs.flatMap(\.events)
-        let unique = Dictionary(grouping: (profile == nil ? events : []) + fromRuns, by: \.id)
+        let visible = events.filter { profile == nil || $0.profileID == profile }
+        let unique = Dictionary(grouping: visible + fromRuns, by: \.id)
         return unique.values.compactMap(\.first)
             .filter { item in service == nil || item.serviceID == service }
             .sorted { $0.date > $1.date }
@@ -321,6 +322,7 @@ private struct HistoryRunDetail: View {
                         }
                     }
                     if !probes.isEmpty { ServiceMetricsBlock(summary: ServiceSummary(probes: probes)) }
+                    if run.mode == .derp { RunTimeline(probes: probes) }
                     if let result = run.speed { SpeedResults(result: result) }
                     if !run.events.isEmpty {
                         Card(title: l("history.events")) {

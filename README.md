@@ -6,7 +6,7 @@ Mlem Network Inspector is a native macOS utility for network diagnostics, connec
 
 ## Install and build
 
-The Apple Silicon build targets macOS 14 or later. Open **Mlem Network Inspector.app** from the Release directory, or open the DMG and drag the app into Applications. The local build has an ad hoc code signature. Distribution with an Apple Developer ID and Apple notarization requires the owner's signing credentials.
+The Apple Silicon build targets macOS 15 or later. Open **Mlem Network Inspector.app** from the Release directory, or open the DMG and drag the app into Applications. The local build has an ad hoc code signature. Distribution with an Apple Developer ID and Apple notarization requires the owner's signing credentials.
 
 Build with Xcode 27 or later. The Xcode project is included. XcodeGen is only needed if you edit `project.yml` and need to regenerate the project.
 
