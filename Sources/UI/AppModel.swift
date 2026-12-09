@@ -43,7 +43,8 @@ final class AppModel {
 
     init(isolated testIsolation: Bool? = nil) {
         let process = ProcessInfo.processInfo
-        let demoAutomation = testIsolation ?? (process.arguments.contains("--ui-testing")
+        let demoAutomation = testIsolation ?? (process.environment["MLEM_UI_TESTING"] == "1"
+            || process.arguments.contains("--ui-testing")
             || process.environment["XCTestConfigurationFilePath"] != nil)
         isolated = demoAutomation
         let selectedDefaults = demoAutomation ? UserDefaults(suiteName: "mlem-tests-\(UUID())")! : .standard

@@ -358,6 +358,7 @@ struct ServiceDetail: View {
                 StatusLabel(state: status.state)
                 Spacer()
                 Button(l("generic.edit"), action: edit).disabled(model.running)
+                    .accessibilityIdentifier("service-edit")
                 Button(l("services.check")) { model.start(.mlem, services: [service.id]) }
                     .buttonStyle(.borderedProminent).disabled(model.running || !service.enabled)
             }

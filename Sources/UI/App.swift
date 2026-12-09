@@ -99,6 +99,7 @@ private struct MainWindow: View {
                                 .padding(.horizontal, 10).padding(.vertical, 9)
                                 .background(section == item ? Palette.accent.opacity(0.13) : Color.clear,
                                     in: .rect(cornerRadius: 8))
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("nav-" + item.rawValue)
@@ -177,15 +178,25 @@ private struct MainWindow: View {
         .onChange(of: model.preferences.onboarding) { _, value in onboarding = value }
         .confirmationDialog(l("speed.consentTitle"), isPresented: Binding(
             get: { speedPrompt != nil }, set: { if !$0 { speedPrompt = nil } }),
-            presenting: speedPrompt) { mode in
+            titleVisibility: .visible, presenting: speedPrompt) { mode in
                 Button(l("speed.start")) { model.start(mode, speedConsent: true) }
                 if mode == .blep { Button(l("speed.skip")) { model.start(.blep) } }
                 Button(l("generic.cancel"), role: .cancel) {}
             } message: { _ in
-                Text(l("speed.consent") + "\n" + (model.preferences.speedServer.upload.host() ?? l("generic.na")) + " · "
-                    + l.count(model.preferences.speedMiB) + " MiB · " + l.seconds(Double(model.preferences.speedSeconds))
-                    + (model.preferences.speedServer.echoTarget.map { "\nICMP · " + $0 } ?? ""))
+                Text(speedConsentMessage)
             }
+    }
+
+    private var speedConsentMessage: String {
+        let preferences = model.preferences
+        let host = preferences.speedServer.upload.host() ?? l("generic.na")
+        let budget = l.count(preferences.speedMiB) + " MiB"
+        let duration = l.seconds(Double(preferences.speedSeconds))
+        var lines = [l("speed.consent"), [host, budget, duration].joined(separator: " · ")]
+        if let echoTarget = preferences.speedServer.echoTarget {
+            lines.append("ICMP · " + echoTarget)
+        }
+        return lines.joined(separator: "\n")
     }
 }
 
