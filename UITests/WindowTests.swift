@@ -18,8 +18,11 @@ final class WindowTests: XCTestCase {
             ("diagnostics", "Диагностика"), ("profiles", "Профили соединений"),
             ("comparison", "Сравнение"), ("history", "История")
         ] {
-            app.buttons["nav-" + section].click()
-            XCTAssertTrue(app.staticTexts[heading].firstMatch.waitForExistence(timeout: 5), heading)
+            let button = app.buttons["nav-" + section]
+            XCTAssertEqual(button.label, heading)
+            button.click()
+            let page = app.descendants(matching: .any)["page-" + section].firstMatch
+            expectVisible(page, in: app, description: heading)
         }
         app.buttons["nav-settings"].click()
         tryClick("language-en", or: "English", in: app)
@@ -34,36 +37,31 @@ final class WindowTests: XCTestCase {
         let name = app.textFields["service-name"].firstMatch
         XCTAssertTrue(name.waitForExistence(timeout: 4))
         app.buttons["service-save"].firstMatch.click()
-        let invalid = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label CONTAINS %@", "valid HTTPS URL")).firstMatch
-        XCTAssertTrue(invalid.waitForExistence(timeout: 4))
-        app.buttons["Cancel"].firstMatch.click()
+        let editor = app.sheets.firstMatch
+        expectVisible(text(containing: "valid HTTPS URL", in: editor), in: app, description: "Invalid service URL")
+        editor.buttons["Cancel"].click()
+        XCTAssertTrue(editor.waitForNonExistence(timeout: 4))
 
-        let search = app.textFields["service-search"].firstMatch
-        XCTAssertTrue(search.waitForExistence(timeout: 4))
-        search.click()
-        search.typeText("GitHub")
-        let github = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label CONTAINS %@", "GitHub")).firstMatch
-        XCTAssertTrue(github.waitForExistence(timeout: 4))
-        github.click()
+        let row = app.outlines["service-list"].descendants(matching: .outlineRow).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 4))
+        row.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).click()
 
         let edit = app.buttons["service-edit"].firstMatch
         XCTAssertTrue(edit.waitForExistence(timeout: 4))
         edit.click()
-        XCTAssertTrue(name.waitForExistence(timeout: 4))
-        name.click()
-        name.typeKey("a", modifierFlags: .command)
-        name.typeText("Fixture service")
+        let enabled = app.descendants(matching: .any)["service-enabled"].firstMatch
+        XCTAssertTrue(enabled.waitForExistence(timeout: 4))
+        let originalValue = String(describing: enabled.value)
+        enabled.click()
+        let editedValue = String(describing: enabled.value)
+        XCTAssertNotEqual(originalValue, editedValue)
         app.buttons["service-save"].firstMatch.click()
-        XCTAssertTrue(name.waitForNonExistence(timeout: 4))
+        XCTAssertTrue(editor.waitForNonExistence(timeout: 4))
 
-        search.click()
-        search.typeKey("a", modifierFlags: .command)
-        search.typeText("Fixture service")
-        let added = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label CONTAINS %@", "Fixture service")).firstMatch
-        XCTAssertTrue(added.waitForExistence(timeout: 4))
+        edit.click()
+        XCTAssertTrue(enabled.waitForExistence(timeout: 4))
+        XCTAssertEqual(String(describing: enabled.value), editedValue)
+        editor.buttons["Cancel"].click()
     }
 
     func testThroughputRequiresExplicitConfirmation() {
@@ -72,10 +70,10 @@ final class WindowTests: XCTestCase {
         let start = app.buttons["speed-start"]
         XCTAssertTrue(start.waitForExistence(timeout: 4))
         start.click()
-        let prompt = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label CONTAINS %@", "Run a bandwidth measurement?")).firstMatch
-        XCTAssertTrue(prompt.waitForExistence(timeout: 4))
-        app.typeKey(.escape, modifierFlags: [])
+        let prompt = app.sheets.firstMatch
+        expectVisible(text(containing: "Run a bandwidth measurement?", in: prompt),
+            in: app, description: "Speed test confirmation")
+        prompt.buttons["Cancel"].click()
         XCTAssertTrue(prompt.waitForNonExistence(timeout: 4))
         XCTAssertTrue(start.isEnabled)
     }
@@ -84,6 +82,22 @@ final class WindowTests: XCTestCase {
         let exact = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
         if exact.exists { exact.click() }
         else { app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch.click() }
+    }
+
+    private func text(containing fragment: String, in root: XCUIElement) -> XCUIElement {
+        root.staticTexts.matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", fragment, fragment)).firstMatch
+    }
+
+    private func expectVisible(_ element: XCUIElement, in app: XCUIApplication, description: String) {
+        guard !element.waitForExistence(timeout: 5) else { return }
+        if app.windows.firstMatch.exists {
+            attachWindow(app, name: description)
+        }
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = description
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+        XCTFail("Missing element: \(description)")
     }
 
     private func attachWindow(_ app: XCUIApplication, name: String) {

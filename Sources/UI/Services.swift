@@ -46,6 +46,7 @@ struct ServicesView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             PageTitle(title: l("section.services"))
+                .accessibilityIdentifier("page-services")
                 .padding(.horizontal, 24).padding(.top, 20)
             controls.padding(.horizontal, 24)
             HSplitView {
@@ -297,6 +298,7 @@ private struct ServiceEditor: View {
                     .fixedSize()
                 }
                 Toggle(l("services.enabled"), isOn: $service.enabled)
+                    .accessibilityIdentifier("service-enabled")
                 ForEach($endpoints) { $draft in
                     Section {
                         TextField(l("services.url"), text: $draft.url).accessibilityIdentifier("endpoint-url")

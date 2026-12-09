@@ -40,6 +40,7 @@ struct WorkspacePage<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 PageTitle(title: model.l("section." + section.rawValue), detail: description)
+                    .accessibilityIdentifier("page-" + section.rawValue)
                 content
             }
             .padding(.horizontal, 28).padding(.top, 20).padding(.bottom, 32)
