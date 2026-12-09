@@ -25,29 +25,6 @@
       ]
     },
     {
-      "id": "63D497A5-7EC7-52B9-BD0A-E2CBF5A8EC1F",
-      "name": "OpenAI API",
-      "category": "ai",
-      "enabled": true,
-      "endpoints": [
-        {
-          "id": "C9E2806A-FF17-54BF-BFA1-010690C9098E",
-          "url": "https://api.openai.com/v1/models",
-          "expected": [
-            200,
-            204,
-            301,
-            302,
-            307,
-            308
-          ],
-          "timeout": 8,
-          "method": "HEAD",
-          "followRedirects": false
-        }
-      ]
-    },
-    {
       "id": "6F9DE2BA-E08E-57E8-90A8-9D4D29C8C86A",
       "name": "Claude",
       "category": "ai",
@@ -79,29 +56,6 @@
         {
           "id": "BDECBA7C-F3E4-51AD-B334-0603444863BF",
           "url": "https://gemini.google.com",
-          "expected": [
-            200,
-            204,
-            301,
-            302,
-            307,
-            308
-          ],
-          "timeout": 8,
-          "method": "HEAD",
-          "followRedirects": false
-        }
-      ]
-    },
-    {
-      "id": "E524C6DC-E780-586B-95B6-B1A40B96E6D5",
-      "name": "Perplexity",
-      "category": "ai",
-      "enabled": true,
-      "endpoints": [
-        {
-          "id": "AA7330AB-1871-5D58-8D8E-819C294AB7D7",
-          "url": "https://www.perplexity.ai",
           "expected": [
             200,
             204,
@@ -285,29 +239,6 @@
       ]
     },
     {
-      "id": "E7CCC7F8-E8D9-598D-9826-DB60218D0DE6",
-      "name": "Reddit",
-      "category": "social",
-      "enabled": true,
-      "endpoints": [
-        {
-          "id": "993D2737-8B6B-54C3-BFC3-7171352B1D34",
-          "url": "https://www.reddit.com",
-          "expected": [
-            200,
-            204,
-            301,
-            302,
-            307,
-            308
-          ],
-          "timeout": 8,
-          "method": "HEAD",
-          "followRedirects": false
-        }
-      ]
-    },
-    {
       "id": "0FF24D54-BB6F-5B53-B25D-27A33022FA72",
       "name": "WhatsApp",
       "category": "social",
@@ -400,29 +331,6 @@
         {
           "id": "21ED8E1B-FDE9-5F73-8E43-7988CA875620",
           "url": "https://www.twitch.tv",
-          "expected": [
-            200,
-            204,
-            301,
-            302,
-            307,
-            308
-          ],
-          "timeout": 8,
-          "method": "HEAD",
-          "followRedirects": false
-        }
-      ]
-    },
-    {
-      "id": "5CBAEBB5-D4BD-59D9-96EE-AAF7E63BFE3E",
-      "name": "Netflix",
-      "category": "media",
-      "enabled": true,
-      "endpoints": [
-        {
-          "id": "A7797E48-6736-5CF1-8758-2338FB864ACB",
-          "url": "https://www.netflix.com",
           "expected": [
             200,
             204,

@@ -59,10 +59,30 @@ final class AppModel {
         }
         let source = try? Catalog.bundled()
         builtIn = source ?? Catalog(services: [])
-        globalCatalog = load("catalog", as: Catalog.self) ?? builtIn
-        profiles = load("profiles", as: [Profile].self) ?? [Profile(id: Profile.systemID)]
-        preferences = load("preferences", as: Preferences.self) ?? .init()
-        if demoAutomation { preferences.onboarding = false }
+        let savedCatalog = load("catalog", as: Catalog.self)
+        globalCatalog = savedCatalog?.removingRetiredServices() ?? builtIn
+        let savedProfiles = load("profiles", as: [Profile].self)
+        profiles = savedProfiles?.map { $0.removingRetiredServices() } ?? [Profile(id: Profile.systemID)]
+        var storedPreferences = load("preferences", as: Preferences.self) ?? .init()
+        let needsSpeedDefaults = storedPreferences.speedDefaultsUpdated != true
+        if needsSpeedDefaults && storedPreferences.speedServer == .cloudflare
+            && storedPreferences.speedMiB == 24 && storedPreferences.speedSeconds == 20 {
+            let limits = SpeedBudget.standard.limits!
+            storedPreferences.speedMiB = limits.mib
+            storedPreferences.speedSeconds = limits.seconds
+        }
+        storedPreferences.speedDefaultsUpdated = true
+        if demoAutomation { storedPreferences.onboarding = false }
+        preferences = storedPreferences
+        if let savedCatalog, savedCatalog.services.count != globalCatalog.services.count {
+            persist(globalCatalog, key: "catalog")
+        }
+        if let savedProfiles, zip(savedProfiles, profiles).contains(where: {
+            $0.monitor.serviceIDs != $1.monitor.serviceIDs || $0.catalog?.services.count != $1.catalog?.services.count
+        }) {
+            persist(profiles, key: "profiles")
+        }
+        if needsSpeedDefaults && !demoAutomation { persist(preferences, key: "preferences") }
         if source == nil { notice = .init(key: "error.bundle") }
     }
 
@@ -74,7 +94,8 @@ final class AppModel {
     var running: Bool { runTask != nil }
     var lastRun: Run? { runs.first { $0.profileID == profile.id && !$0.probes.isEmpty } }
     var latestSpeed: SpeedResult? {
-        liveRun?.speed ?? runs.first { $0.profileID == profile.id && $0.speed != nil }?.speed
+        if let run = liveRun, run.mode == .speed || run.speed != nil { return run.speed }
+        return runs.first { $0.profileID == profile.id && $0.speed != nil }?.speed
     }
     var integrity: [IntegrityFinding] {
         ConnectionIntegrity.findings(snapshot: snapshot, publicNetwork: publicNetwork, profile: profile,
@@ -119,7 +140,7 @@ final class AppModel {
     }
 
     func changeProfile(_ id: UUID) {
-        guard !running, profiles.contains(where: { $0.id == id }) else { return }
+        guard !running, id != preferences.activeProfileID, profiles.contains(where: { $0.id == id }) else { return }
         preferences.activeProfileID = id
         publicNetwork = nil
         previousPublicNetwork = nil
@@ -168,7 +189,7 @@ final class AppModel {
     }
 
     func saveCatalog(_ catalog: Catalog) throws {
-        let catalog = try catalog.validated()
+        let catalog = try catalog.removingRetiredServices().validated()
         if profile.catalog != nil {
             var profile = self.profile
             profile.catalog = catalog
@@ -179,6 +200,19 @@ final class AppModel {
     }
 
     func resetCatalog() throws { try saveCatalog(builtIn) }
+
+    func useSpeedServer(_ server: SpeedServer) {
+        guard !running else { return }
+        let current = preferences.speedServer
+        if current != .cloudflare && current != .cloudflareH3 {
+            preferences.alternateSpeedServer = current
+        }
+        preferences.speedServer = server
+        if server != .cloudflare && server != .cloudflareH3 {
+            preferences.alternateSpeedServer = server
+        }
+    }
+
 
     func setMonitoring(_ enabled: Bool) {
         if let index = profiles.firstIndex(where: { $0.id == profile.id }) {

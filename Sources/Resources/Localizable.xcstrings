@@ -466,13 +466,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Speed servers, traffic budgets, time limits, or completed samples differ. Speed changes are omitted."
+            "value": "Speed results use different servers, limits, protocols, or measurement methods, or the transfer was too short. Speed changes are omitted."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Различаются серверы, лимиты или объёмы завершённых замеров. Изменения скорости не рассчитаны."
+            "value": "Различаются серверы, лимиты, протоколы или методика либо передача длилась слишком мало. Разница скорости не рассчитана."
           }
         }
       }
@@ -864,6 +864,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Укажите название и корректные HTTPS-адреса для загрузки и отдачи. Для необязательной цели ICMP укажите индивидуальный IP-адрес."
+          }
+        }
+      }
+    },
+    "error.invalidSpeedSettings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the server name and HTTPS addresses, the optional ICMP address, and the limits of 4–1,024 MiB and 8–60 seconds."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте название и HTTPS-адреса сервера, необязательный адрес ICMP и допустимые лимиты. Объём от 4 до 1 024 МиБ, время от 8 до 60 секунд."
           }
         }
       }
@@ -1701,6 +1718,57 @@
         }
       }
     },
+    "help.about": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Mlem Network Inspector"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "О приложении Mlem Network Inspector"
+          }
+        }
+      }
+    },
+    "help.availability": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A green status means the configured endpoint returned an expected response. A slow response is marked separately. A partial response means, for example, that the server required sign-in or that only some endpoints passed."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зелёный статус означает, что точка проверки вернула ожидаемый ответ. Медленный ответ отмечается отдельно. При частичном доступе, например, сервер требует входа или ответила только часть точек проверки."
+          }
+        }
+      }
+    },
+    "help.build": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build number"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Номер сборки"
+          }
+        }
+      }
+    },
     "help.export": {
       "extractionState": "manual",
       "localizations": {
@@ -1714,6 +1782,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Обезличенный экспорт сохраняет даты и значения измерений, исключая IP-адреса, адреса проверок и названия профилей и сервисов."
+          }
+        }
+      }
+    },
+    "help.latency": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total time includes connection setup and the response. TTFB is the time to the first response byte after the request begins. One result describes one request. History shows how the results changed over several checks."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полное время включает установление соединения и получение ответа. TTFB — ожидание первого байта с начала отправки запроса. Один замер описывает один запрос. История показывает, как менялись результаты нескольких проверок."
           }
         }
       }
@@ -1735,6 +1820,23 @@
         }
       }
     },
+    "help.reading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading results"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как читать результаты"
+          }
+        }
+      }
+    },
     "help.scope": {
       "extractionState": "manual",
       "localizations": {
@@ -1748,6 +1850,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "HTTP-ответ подтверждает ответ точки проверки. Вход в аккаунт, воспроизведение видео, сетевая игра и другие функции сервиса отдельно не проверяются."
+          }
+        }
+      }
+    },
+    "help.speed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the same server and traffic budget when comparing profiles. For a short measurement on a fast connection, select the larger budget. You can compare the result with a browser test on the Speed Test page."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сравнивайте профили на одном сервере и с одинаковым лимитом трафика. Если на быстром соединении измерение получилось слишком коротким, выберите больший лимит. В разделе скорости есть ссылки на браузерные тесты для сравнения."
+          }
+        }
+      }
+    },
+    "help.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting started"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С чего начать"
+          }
+        }
+      }
+    },
+    "help.version": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App version"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версия приложения"
+          }
+        }
+      }
+    },
+    "help.workflow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Overview, make sure the right profile is active and choose Mlem for a quick check. Open Services to inspect a particular site or History to review a completed run."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте «Обзор», проверьте активный профиль и запустите Mlem для быстрой проверки. В «Сервисах» можно разобрать ответ отдельного сайта, а в «Истории» — посмотреть завершённый тест."
           }
         }
       }
@@ -1782,6 +1952,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Все сервисы"
+          }
+        }
+      }
+    },
+    "history.back": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to history"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назад к истории"
           }
         }
       }
@@ -1956,6 +2143,23 @@
         }
       }
     },
+    "history.noMatchingServices": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No services match the search."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервисы по этому запросу не найдены."
+          }
+        }
+      }
+    },
     "history.noMeasurements": {
       "extractionState": "manual",
       "localizations": {
@@ -1986,6 +2190,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Старее"
+          }
+        }
+      }
+    },
+    "history.openRun": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open test results"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть результаты теста"
           }
         }
       }
@@ -2105,6 +2326,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сохранённые тесты"
+          }
+        }
+      }
+    },
+    "history.serviceResults": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Results by service"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Результаты по сервисам"
           }
         }
       }
@@ -3911,6 +4149,40 @@
         }
       }
     },
+    "profile.choose": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch profile"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбрать другой профиль"
+          }
+        }
+      }
+    },
+    "profile.controlHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the active profile and connection settings"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать активный профиль и способ подключения"
+          }
+        }
+      }
+    },
     "profile.deleteConfirm": {
       "extractionState": "manual",
       "localizations": {
@@ -4081,6 +4353,23 @@
         }
       }
     },
+    "profile.manage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open connection profiles"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть профили соединений"
+          }
+        }
+      }
+    },
     "profile.own": {
       "extractionState": "manual",
       "localizations": {
@@ -4094,6 +4383,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Отдельный каталог"
+          }
+        }
+      }
+    },
+    "profile.proxyHelp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A proxy profile applies its configured proxy to Mlem requests. Changing profiles selects the settings for the next test. Monitoring follows the active profile’s settings."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Профиль с прокси направляет запросы Mlem через указанный прокси. Выбор профиля задаёт параметры следующей проверки. Мониторинг работает по настройкам активного профиля."
           }
         }
       }
@@ -4145,6 +4451,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Системное соединение"
+          }
+        }
+      }
+    },
+    "profile.systemHelp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mlem uses the network settings currently active in macOS, including its DNS, routes, VPN and system proxy. Opening this panel shows the profile. Use the test buttons when you want to measure the connection."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mlem использует текущие настройки сети macOS, включая DNS, маршруты, VPN и системный прокси. Здесь показан активный профиль. Чтобы измерить соединение, запустите нужный тест."
           }
         }
       }
@@ -4485,6 +4808,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Диагностика"
+          }
+        }
+      }
+    },
+    "section.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Справка"
           }
         }
       }
@@ -5664,6 +6004,23 @@
         }
       }
     },
+    "speed.activeTime": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measured transfer time"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Измеренное время передачи"
+          }
+        }
+      }
+    },
     "speed.average": {
       "extractionState": "manual",
       "localizations": {
@@ -5677,6 +6034,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Средняя"
+          }
+        }
+      }
+    },
+    "speed.configure": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configure"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настроить"
           }
         }
       }
@@ -5711,6 +6085,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Измерить пропускную способность?"
+          }
+        }
+      }
+    },
+    "speed.customServer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up a custom server…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настроить свой сервер…"
           }
         }
       }
@@ -5851,6 +6242,57 @@
         }
       }
     },
+    "speed.external": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other speed tests"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другие сервисы проверки скорости"
+          }
+        }
+      }
+    },
+    "speed.externalHelp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These tests open in your browser and use its connection settings. Server choice and measurement method can affect the result."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эти тесты откроются в браузере и используют его настройки подключения. Сервер и методика измерения могут влиять на результат."
+          }
+        }
+      }
+    },
+    "speed.h3Hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The protocol actually negotiated appears in the results."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Согласованный протокол будет указан в результате."
+          }
+        }
+      }
+    },
     "speed.jitter": {
       "extractionState": "manual",
       "localizations": {
@@ -5885,6 +6327,57 @@
         }
       }
     },
+    "speed.legacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This result was recorded with the previous measurement method."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот результат записан по прежней методике замера."
+          }
+        }
+      }
+    },
+    "speed.libreSpeedHelp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the HTTPS folder containing garbage.php and empty.php. Only use a server where you have permission to run tests."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Укажите адрес HTTPS-папки с файлами garbage.php и empty.php. Выбирайте сервер, на котором вам разрешено запускать тесты."
+          }
+        }
+      }
+    },
+    "speed.libreSpeedURL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LibreSpeed backend URL"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адрес серверной части LibreSpeed"
+          }
+        }
+      }
+    },
     "speed.loaded": {
       "extractionState": "manual",
       "localizations": {
@@ -5902,6 +6395,40 @@
         }
       }
     },
+    "speed.loadedDownload": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latency during download"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задержка при загрузке"
+          }
+        }
+      }
+    },
+    "speed.loadedUpload": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latency during upload"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задержка при отдаче"
+          }
+        }
+      }
+    },
     "speed.lossScope": {
       "extractionState": "manual",
       "localizations": {
@@ -5915,6 +6442,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "ICMP показывает долю эхо-запросов без ответа от указанной цели. Ошибки HTTP учитываются отдельно."
+          }
+        }
+      }
+    },
+    "speed.measurement": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measurement settings"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Параметры измерения"
+          }
+        }
+      }
+    },
+    "speed.methodHelp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mlem starts with small transfers, increases the payload as needed and runs up to four requests in parallel. Speed uses the data transfer window, excluding DNS and connection setup. Results describe the path to the selected server."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mlem начинает с небольших передач, увеличивает объём по ходу теста и выполняет до четырёх запросов одновременно. Скорость рассчитывается по интервалу передачи данных, без DNS и установки соединения. Замер относится к выбранному серверу."
           }
         }
       }
@@ -5949,6 +6510,159 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пиковая"
+          }
+        }
+      }
+    },
+    "speed.phase.download": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring download"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Замер загрузки"
+          }
+        }
+      }
+    },
+    "speed.phase.latency": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring idle latency"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Замер задержки без нагрузки"
+          }
+        }
+      }
+    },
+    "speed.phase.upload": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring upload"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Замер отдачи"
+          }
+        }
+      }
+    },
+    "speed.plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test intensity"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Режим замера"
+          }
+        }
+      }
+    },
+    "speed.plan.custom": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свой…"
+          }
+        }
+      }
+    },
+    "speed.plan.fast": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fast connection"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для быстрого канала"
+          }
+        }
+      }
+    },
+    "speed.plan.quick": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Быстрый"
+          }
+        }
+      }
+    },
+    "speed.plan.standard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обычный"
+          }
+        }
+      }
+    },
+    "speed.protocolBytes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTPS with a bytes parameter"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTPS с параметром bytes"
           }
         }
       }
@@ -6017,6 +6731,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Укажите HTTPS-сервер, на котором разрешены такие тесты. Загрузка должна возвращать объём данных из параметра bytes, включая ноль. Точка отдачи должна принимать POST с телом application/octet-stream."
+          }
+        }
+      }
+    },
+    "speed.serverProtocol": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server protocol"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Протокол сервера"
+          }
+        }
+      }
+    },
+    "speed.shortSample": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimate based on less than 2 seconds of transfer. Try a larger traffic budget for a longer measurement."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ориентировочная скорость по передаче короче двух секунд. Больший лимит трафика позволит измерять дольше."
           }
         }
       }
@@ -6106,6 +6854,23 @@
         }
       }
     },
+    "speed.timeSeconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time limit in seconds"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лимит времени в секундах"
+          }
+        }
+      }
+    },
     "speed.traffic": {
       "extractionState": "manual",
       "localizations": {
@@ -6136,6 +6901,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Лимит трафика"
+          }
+        }
+      }
+    },
+    "speed.trafficMiB": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payload limit in MiB"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лимит данных в МиБ"
           }
         }
       }

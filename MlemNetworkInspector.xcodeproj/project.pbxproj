@@ -14,10 +14,12 @@
 		31EF08627C19A876A4EAB627 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A643A6556D0D11430C465058 /* Localizable.xcstrings */; };
 		3387BD24B116EE5B87F0DC13 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC683EA05B3DC09A53FD8639 /* App.swift */; };
 		4E81D163A7F2E5F6712B3951 /* Diagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5595E700AEDC8CBA0A697F96 /* Diagnostics.swift */; };
+		5B2F85E9DC18C45B8DE83137 /* Help.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7B7D5DF952D3D0A4BEFC6EF /* Help.swift */; };
 		644383CD455F4849D833A582 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 25086F20BB7878CEF2FFF991 /* libsqlite3.tbd */; };
 		6858C5AFC863005C2E53B721 /* PacketLoss.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858F7993FF982FD74F1E2581 /* PacketLoss.swift */; };
 		6A683E03929395EE91237831 /* Profiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9501F03549797BDBF3A87E86 /* Profiles.swift */; };
 		7F4518BA1CF86DA70A0CBDF6 /* NetworkInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FC1F31734BE9A5CA796D44C /* NetworkInspector.swift */; };
+		838B7F19C92975263C7C206E /* SpeedTester.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DE99A212E60F774EE5440F1 /* SpeedTester.swift */; };
 		8CF2172629B605315CB7B3AB /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294D3B7ED63FF8B9BA275D33 /* Localization.swift */; };
 		92CF96E2665AE56D5F26213B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C56F09A536DDD0FD550A2CBA /* Models.swift */; };
 		9D860F69C463F68F590E4D61 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BFCBBA069954C3E3D7751F0 /* History.swift */; };
@@ -69,6 +71,7 @@
 		58A467807816D5E39F189E1B /* WindowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowTests.swift; sourceTree = "<group>"; };
 		6BFCBBA069954C3E3D7751F0 /* History.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = History.swift; sourceTree = "<group>"; };
 		75BE700CCB93A814F54CE325 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		7DE99A212E60F774EE5440F1 /* SpeedTester.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTester.swift; sourceTree = "<group>"; };
 		858F7993FF982FD74F1E2581 /* PacketLoss.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketLoss.swift; sourceTree = "<group>"; };
 		8735B6667A8C2F14DAB5723F /* ServiceCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ServiceCatalog.json; sourceTree = "<group>"; };
 		9501F03549797BDBF3A87E86 /* Profiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profiles.swift; sourceTree = "<group>"; };
@@ -79,6 +82,7 @@
 		B526EDF3E78D40067DD02193 /* Comparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Comparison.swift; sourceTree = "<group>"; };
 		B8AC23A43AF857ECEA6DCFA0 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		C56F09A536DDD0FD550A2CBA /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		C7B7D5DF952D3D0A4BEFC6EF /* Help.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Help.swift; sourceTree = "<group>"; };
 		D1FEC0545BF6A24A036765D2 /* Speed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speed.swift; sourceTree = "<group>"; };
 		E603D86C69155827911D26C4 /* IntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationTests.swift; sourceTree = "<group>"; };
 		E85E36BB567AF0ACA27EECE2 /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
@@ -106,6 +110,7 @@
 				B526EDF3E78D40067DD02193 /* Comparison.swift */,
 				23CA7A95F69459DE43269DE1 /* Components.swift */,
 				5595E700AEDC8CBA0A697F96 /* Diagnostics.swift */,
+				C7B7D5DF952D3D0A4BEFC6EF /* Help.swift */,
 				6BFCBBA069954C3E3D7751F0 /* History.swift */,
 				294D3B7ED63FF8B9BA275D33 /* Localization.swift */,
 				20294C7A2A59C1ACA238E2B6 /* Overview.swift */,
@@ -127,6 +132,7 @@
 				C56F09A536DDD0FD550A2CBA /* Models.swift */,
 				9FC1F31734BE9A5CA796D44C /* NetworkInspector.swift */,
 				858F7993FF982FD74F1E2581 /* PacketLoss.swift */,
+				7DE99A212E60F774EE5440F1 /* SpeedTester.swift */,
 				E85E36BB567AF0ACA27EECE2 /* Storage.swift */,
 			);
 			path = Core;
@@ -324,6 +330,7 @@
 				4E81D163A7F2E5F6712B3951 /* Diagnostics.swift in Sources */,
 				D2917B3B1BFD08338A667C2E /* Exports.swift in Sources */,
 				D32A7BCB5CF26AD76B1FB6F9 /* HTTP.swift in Sources */,
+				5B2F85E9DC18C45B8DE83137 /* Help.swift in Sources */,
 				9D860F69C463F68F590E4D61 /* History.swift in Sources */,
 				D9ECA3C5F299729BD794EA06 /* Integrity.swift in Sources */,
 				8CF2172629B605315CB7B3AB /* Localization.swift in Sources */,
@@ -336,6 +343,7 @@
 				2AA48C1ECC4C53D5176DF3FE /* Services.swift in Sources */,
 				E2533808FBBE1918142ABE57 /* Settings.swift in Sources */,
 				EA82CF76F4E558C9BA528E9F /* Speed.swift in Sources */,
+				838B7F19C92975263C7C206E /* SpeedTester.swift in Sources */,
 				AE473A061824693941884685 /* Storage.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -438,7 +446,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Mlem Network Inspector";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -446,7 +454,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.senorkotek.mlem-network-inspector";
 				PRODUCT_MODULE_NAME = MlemNetworkInspector;
 				PRODUCT_NAME = "Mlem Network Inspector";
@@ -598,7 +606,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Mlem Network Inspector";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -606,7 +614,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.senorkotek.mlem-network-inspector";
 				PRODUCT_MODULE_NAME = MlemNetworkInspector;
 				PRODUCT_NAME = "Mlem Network Inspector";

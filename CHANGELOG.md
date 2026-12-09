@@ -1,5 +1,13 @@
 # Changelog / История изменений
 
+## 1.1.0
+
+- Show saved results by service in the main window. Explain the active connection profile and show the app version in Help and Settings.
+- Remove four stock checks and add adaptive parallel speed testing with Cloudflare and custom HTTPS or LibreSpeed endpoints.
+
+- Результаты открываются в основном окне и сгруппированы по сервисам. Выбор профиля объясняет способ подключения. Версия указана в справке и настройках.
+- Убраны четыре встроенные проверки. Тест скорости увеличивает объём по ходу замера и поддерживает Cloudflare и собственные серверы HTTPS или LibreSpeed.
+
 ## 1.0.1
 
 - Successful checks stay green when a response reaches the profile’s latency threshold. The service list and details show a separate slow response note.

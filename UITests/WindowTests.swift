@@ -16,7 +16,7 @@ final class WindowTests: XCTestCase {
         for (section, heading) in [
             ("overview", "Обзор"), ("services", "Сервисы"), ("speed", "Проверка скорости"),
             ("diagnostics", "Диагностика"), ("profiles", "Профили соединений"),
-            ("comparison", "Сравнение"), ("history", "История")
+            ("comparison", "Сравнение"), ("history", "История"), ("help", "Справка")
         ] {
             let button = app.buttons["nav-" + section]
             XCTAssertEqual(button.label, heading)
@@ -24,6 +24,14 @@ final class WindowTests: XCTestCase {
             let page = app.descendants(matching: .any)["page-" + section].firstMatch
             expectVisible(page, in: app, description: heading)
         }
+        let profileControl = app.buttons["profile-control"]
+        XCTAssertTrue(profileControl.waitForExistence(timeout: 5))
+        profileControl.click()
+        let explanation = app.descendants(matching: .any)["profile-explanation"].firstMatch
+        expectVisible(explanation, in: app, description: "Active profile explanation")
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(explanation.waitForNonExistence(timeout: 5))
+
         app.buttons["nav-settings"].click()
         tryClick("language-en", or: "English", in: app)
         XCTAssertTrue(app.staticTexts["Appearance and language"].waitForExistence(timeout: 4))

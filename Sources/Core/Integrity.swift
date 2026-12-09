@@ -136,9 +136,16 @@ enum ComparisonEngine {
     static func comparableSpeed(_ results: [SpeedResult?]) -> Bool {
         guard let first = results.first ?? nil else { return false }
         return results.allSatisfy { item in
-            item?.server.download == first.server.download && item?.server.upload == first.server.upload
-                && item?.plannedMiB == first.plannedMiB && item?.limitSeconds == first.limitSeconds
-                && item?.samples.map(\.bytes) == first.samples.map(\.bytes)
+            guard let item, item.server.download == first.server.download, item.server.upload == first.server.upload,
+                  item.server.format == first.server.format, item.methodVersion == first.methodVersion,
+                  item.plannedMiB == first.plannedMiB, item.limitSeconds == first.limitSeconds else { return false }
+            if item.methodVersion == 2 {
+                return item.transportProtocols == first.transportProtocols
+                    && ThroughputSample.Direction.allCases.allSatisfy {
+                        item.measuredSeconds($0) >= 2 && first.measuredSeconds($0) >= 2
+                    }
+            }
+            return item.samples.map(\.bytes) == first.samples.map(\.bytes)
         }
     }
 }

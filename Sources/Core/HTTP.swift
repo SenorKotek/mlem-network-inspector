@@ -12,6 +12,8 @@ struct HTTPResult: Sendable {
     var receivedBytes = 0
     var sentBytes = 0
     var seconds: Double = 0
+    var downloadWindow: DateInterval?
+    var uploadWindow: DateInterval?
 }
 
 struct HTTPTransport: Sendable {
@@ -21,7 +23,7 @@ struct HTTPTransport: Sendable {
 
     func request(_ url: URL, method: String = "GET", body: Data? = nil, timeout: Double = 8,
                  limit: Int = 1024, storeBody: Bool = false, redirects: Bool = false,
-                 permitTruncation: Bool = false, cacheBust: Bool = false) async -> HTTPResult {
+                 permitTruncation: Bool = false, cacheBust: Bool = false, identityEncoding: Bool = false) async -> HTTPResult {
         guard url.isDiagnosticHTTPS else {
             return HTTPResult(failure: .init(kind: .unexpected, domain: "MlemURL", code: 1))
         }
@@ -60,6 +62,7 @@ struct HTTPTransport: Sendable {
         request.httpMethod = method
         request.httpBody = body
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        if identityEncoding { request.setValue("identity", forHTTPHeaderField: "Accept-Encoding") }
         if body != nil { request.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type") }
 
         let (stream, continuation) = AsyncStream<HTTPResult>.makeStream(bufferingPolicy: .bufferingNewest(1))
@@ -149,6 +152,12 @@ private final class RequestDelegate: NSObject, URLSessionDataDelegate, @unchecke
         let reused = last.isReusedConnection
         let tcp: Double? = (cached || reused || last.networkProtocolName?.hasPrefix("h3") == true)
             ? nil : Self.ms(last.connectStartDate, last.secureConnectionStartDate ?? last.connectEndDate)
+        if !cached {
+            result.downloadWindow = Self.interval(last.responseStartDate, last.responseEndDate)
+            if let requestEnd = last.requestEndDate, let responseStart = last.responseStartDate, requestEnd <= responseStart {
+                result.uploadWindow = Self.interval(last.requestStartDate, responseStart)
+            }
+        }
         result.metrics = HTTPMetrics(
             dns: cached || reused ? nil : Self.ms(last.domainLookupStartDate, last.domainLookupEndDate),
             tcp: tcp,
@@ -187,6 +196,11 @@ private final class RequestDelegate: NSObject, URLSessionDataDelegate, @unchecke
         }
         continuation.yield(result)
         continuation.finish()
+    }
+
+    private static func interval(_ start: Date?, _ end: Date?) -> DateInterval? {
+        guard let start, let end, end > start else { return nil }
+        return DateInterval(start: start, end: end)
     }
 
     private static func ms(_ start: Date?, _ end: Date?) -> Double? {

@@ -207,6 +207,14 @@ final class IntegrationTests: XCTestCase {
         XCTAssertTrue(up.status.map { (200...299).contains($0) } ?? false)
         XCTAssertNil(up.failure)
         XCTAssertEqual(up.sentBytes, 512)
+
+        let result = await SpeedTester(transport: transport).measure(server: .cloudflare, mib: 4, seconds: 18) { _ in }
+        XCTAssertEqual(result.methodVersion, 2)
+        XCTAssertNil(result.phase)
+        XCTAssertNotNil(result.average(.download))
+        XCTAssertNotNil(result.average(.upload))
+        XCTAssertTrue(result.samples.allSatisfy { $0.duration > 0 && $0.connections == 2 })
+        XCTAssertLessThanOrEqual(result.transferredBytes, 4 * SpeedBudget.bytesPerMiB + 4096)
     }
 
     func testLoopbackICMPCounters() async throws {

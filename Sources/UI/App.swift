@@ -3,7 +3,7 @@ import Charts
 import SwiftUI
 
 enum AppSection: String, CaseIterable, Identifiable {
-    case overview, services, speed, diagnostics, profiles, comparison, history, settings
+    case overview, services, speed, diagnostics, profiles, comparison, history, settings, help
     var id: Self { self }
 
     var icon: String {
@@ -16,6 +16,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .comparison: "chart.bar.xaxis"
         case .history: "clock.arrow.circlepath"
         case .settings: "gearshape"
+        case .help: "questionmark.circle"
         }
     }
 }
@@ -40,6 +41,9 @@ struct MlemApplication: App {
             CommandGroup(after: .appSettings) {
                 Button(model.l("section.settings")) { section = .settings }
                     .keyboardShortcut(",", modifiers: .command)
+            }
+            CommandGroup(replacing: .help) {
+                Button(model.l("section.help")) { section = .help }
             }
             CommandMenu(model.l("generic.tests")) {
                 Button("Mlem") { model.start(.mlem) }.keyboardShortcut("r", modifiers: .command)
@@ -135,7 +139,8 @@ private struct MainWindow: View {
                     case .profiles: ProfilesView()
                     case .comparison: ComparisonView()
                     case .history: HistoryView()
-                    case .settings: SettingsView()
+                    case .settings: SettingsView(openHelp: { section = .help })
+                    case .help: HelpView(navigate: { section = $0 })
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -143,23 +148,7 @@ private struct MainWindow: View {
             }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Menu {
-                        ForEach(model.profiles) { profile in
-                            Button {
-                                model.changeProfile(profile.id)
-                            } label: {
-                                if profile.id == model.profile.id {
-                                    Label(l.profile(profile), systemImage: "checkmark")
-                                } else {
-                                    Text(l.profile(profile))
-                                }
-                            }
-                        }
-                    } label: {
-                        Label(l.profile(model.profile), systemImage: "person.crop.circle")
-                    }
-                    .help(l("profile.active"))
-                    .disabled(model.running)
+                    ProfileControl { section = .profiles }
                 }
             }
         }
@@ -189,10 +178,13 @@ private struct MainWindow: View {
 
     private var speedConsentMessage: String {
         let preferences = model.preferences
-        let host = preferences.speedServer.upload.host() ?? l("generic.na")
+        let server = preferences.speedServer
+        let hosts = [server.download.host(), server.upload.host()].compactMap { $0 }
+        let destinations = hosts.first == hosts.last ? (hosts.first ?? l("generic.na")) : hosts.joined(separator: " / ")
+        let endpoint = server == .cloudflare ? destinations + " · t0–t3" : destinations
         let budget = l.count(preferences.speedMiB) + " MiB"
         let duration = l.seconds(Double(preferences.speedSeconds))
-        var lines = [l("speed.consent"), [host, budget, duration].joined(separator: " · ")]
+        var lines = [l("speed.consent"), [endpoint, budget, duration].joined(separator: " · ")]
         if let echoTarget = preferences.speedServer.echoTarget {
             lines.append("ICMP · " + echoTarget)
         }

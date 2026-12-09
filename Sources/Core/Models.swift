@@ -67,6 +67,19 @@ struct Catalog: Codable, Sendable {
     var version = 1
     var services: [Service]
 
+    static let retiredServiceIDs: Set<UUID> = Set([
+        "63D497A5-7EC7-52B9-BD0A-E2CBF5A8EC1F",
+        "E524C6DC-E780-586B-95B6-B1A40B96E6D5",
+        "E7CCC7F8-E8D9-598D-9826-DB60218D0DE6",
+        "5CBAEBB5-D4BD-59D9-96EE-AAF7E63BFE3E"
+    ].compactMap(UUID.init(uuidString:)))
+
+    func removingRetiredServices() -> Self {
+        var catalog = self
+        catalog.services.removeAll { Self.retiredServiceIDs.contains($0.id) }
+        return catalog
+    }
+
     func validated() throws -> Self {
         guard version == 1, services.count <= 250,
               Set(services.map(\.id)).count == services.count,
@@ -119,6 +132,17 @@ struct Profile: Codable, Identifiable, Sendable {
     var catalog: Catalog?
     var monitor = MonitorOptions()
 
+    func removingRetiredServices() -> Self {
+        var profile = self
+        profile.catalog = catalog?.removingRetiredServices()
+        let previous = monitor.serviceIDs
+        profile.monitor.serviceIDs.subtract(Catalog.retiredServiceIDs)
+        if !previous.isEmpty && profile.monitor.serviceIDs.isEmpty {
+            profile.monitor.enabled = false
+        }
+        return profile
+    }
+
     var usesDefaultName: Bool { id == Self.systemID && name.isEmpty }
 
     var isValid: Bool {
@@ -146,13 +170,81 @@ struct MonitorOptions: Codable, Sendable {
 }
 
 struct SpeedServer: Codable, Hashable, Sendable {
+    enum Format: String, Codable, CaseIterable {
+        case bytes, libreSpeed
+    }
+
     var name = "Cloudflare"
     var download = URL(string: "https://speed.cloudflare.com/__down")!
     var upload = URL(string: "https://speed.cloudflare.com/__up")!
     var echoTarget: String?
+    var format: Format?
+
+    static let cloudflare = Self()
+    static let cloudflareH3 = Self(name: "Cloudflare h3", download: URL(string: "https://h3.speed.cloudflare.com/__down")!,
+        upload: URL(string: "https://h3.speed.cloudflare.com/__up")!)
+
+    static func libreSpeed(name: String, base: URL, echoTarget: String?) -> Self? {
+        guard base.isDiagnosticHTTPS, base.query() == nil else { return nil }
+        return Self(name: name, download: base.appendingPathComponent("garbage.php"),
+            upload: base.appendingPathComponent("empty.php"), echoTarget: echoTarget, format: .libreSpeed)
+    }
+
     var isValid: Bool {
         !name.trimmed.isEmpty && download.isDiagnosticHTTPS && upload.isDiagnosticHTTPS
             && (echoTarget == nil || echoTarget.flatMap(PacketLoss.address) != nil)
+    }
+
+    func downloadURL(bytes: Int) -> URL {
+        query(download, name: format == .libreSpeed ? "ckSize" : "bytes",
+              value: format == .libreSpeed ? bytes / SpeedBudget.bytesPerMiB : bytes)
+    }
+
+    var latencyURL: URL { format == .libreSpeed ? upload : downloadURL(bytes: 0) }
+
+    func uploadURL(bytes: Int) -> URL {
+        guard format != .libreSpeed, upload.path() == "/__up",
+              let host = upload.host(), host.hasSuffix(".speed.cloudflare.com") || host == "speed.cloudflare.com"
+        else { return upload }
+        return query(upload, name: "bytes", value: bytes)
+    }
+
+    func connection(_ index: Int) -> Self {
+        guard self == .cloudflare, (0..<4).contains(index) else { return self }
+        var lane = self
+        let host = "https://t\(index).speed.cloudflare.com"
+        lane.download = URL(string: host + "/__down")!
+        lane.upload = URL(string: host + "/__up")!
+        return lane
+    }
+
+    private func query(_ url: URL, name: String, value: Int) -> URL {
+        guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return url }
+        let existing = (components.queryItems ?? []).filter { $0.name != name }
+        components.queryItems = existing + [URLQueryItem(name: name, value: String(value))]
+        return components.url ?? url
+    }
+}
+
+enum SpeedBudget: String, CaseIterable, Identifiable {
+    case quick, standard, fast, custom
+
+    static let bytesPerMiB = 1_048_576
+    static let supportedMiB = 4...1024
+    static let supportedSeconds = 8...60
+    var id: Self { self }
+
+    var limits: (mib: Int, seconds: Int)? {
+        switch self {
+        case .quick: (32, 18)
+        case .standard: (256, 30)
+        case .fast: (1024, 45)
+        case .custom: nil
+        }
+    }
+
+    static func selection(mib: Int, seconds: Int) -> Self {
+        allCases.first { $0.limits?.mib == mib && $0.limits?.seconds == seconds } ?? .custom
     }
 }
 
@@ -167,8 +259,10 @@ struct Preferences: Codable {
     var derpMinutes = 15
     var derpIntervalSeconds = 30
     var speedServer = SpeedServer()
-    var speedMiB = 24
-    var speedSeconds = 20
+    var alternateSpeedServer: SpeedServer?
+    var speedMiB = 256
+    var speedSeconds = 30
+    var speedDefaultsUpdated: Bool?
     var activeProfileID = Profile.systemID
 }
 
@@ -295,6 +389,7 @@ struct Probe: Codable, Identifiable, Sendable {
 struct ThroughputSample: Codable, Identifiable, Sendable {
     var id = UUID()
     var direction: Direction
+    var connections: Int?
     var elapsed: Double
     var duration: Double
     var bytes: Int
@@ -314,6 +409,21 @@ struct SpeedResult: Codable, Sendable {
     var duration: Double
     var failures: [DiagnosticFailure]
     var echo: EchoResult?
+    var methodVersion: Int?
+    var phase: Phase?
+    var loadDownload: [Double]?
+    var loadUpload: [Double]?
+    var transportProtocols: [String]?
+
+    enum Phase: String, Codable, Sendable { case latency, download, upload }
+
+    func measuredSeconds(_ direction: ThroughputSample.Direction) -> Double {
+        samples.filter { $0.direction == direction }.reduce(0) { $0 + $1.duration }
+    }
+
+    func isBrief(_ direction: ThroughputSample.Direction) -> Bool {
+        methodVersion == 2 && average(direction) != nil && measuredSeconds(direction) < 2
+    }
 
     func average(_ direction: ThroughputSample.Direction) -> Double? {
         let matching = samples.filter { $0.direction == direction }

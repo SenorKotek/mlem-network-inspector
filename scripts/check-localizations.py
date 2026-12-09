@@ -33,17 +33,19 @@ families = {
     "interface": "wifi ethernet loopback virtual other",
     "mode": "mlem blep derp",
     "proxy": "http https socks keep replace remove",
-    "section": "overview services speed diagnostics profiles comparison history settings",
+    "section": "overview services speed diagnostics profiles comparison history settings help",
     "settings.erase": "history all",
     "sort": "name status latency",
     "state": "ready partial down untested checking",
     "theme": "system light dark",
     "speed": "download upload",
+    "speed.phase": "latency download upload",
+    "speed.plan": "quick standard fast custom",
 }
 for family, members in families.items():
     references.update(f"{family}.{member}" for member in members.split())
 references.add("services.count %lld")
-references.discard("network.slash")  # SF Symbol, not a string key.
+references.difference_update({"network.slash", "speed.cloudflare.com"})  # SF Symbol and endpoint host.
 
 problems = []
 for key in sorted(references - keys.keys()):

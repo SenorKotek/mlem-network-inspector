@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
+    var openHelp: (() -> Void)?
     @State private var editServer = false
     @State private var erase: Erase?
     enum Erase: String, Identifiable { case history, all; var id: Self { self } }
@@ -9,7 +10,7 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var model = model
-        WorkspacePage(section: .settings) {
+        WorkspacePage(section: .settings, description: l("help.version") + " " + AppVersion.version) {
             Card(title: l("settings.appearance"), icon: "macwindow") {
                 Picker(l("settings.language"), selection: $model.preferences.language) {
                     Text(l("language.system")).tag(AppLanguage.system)
@@ -65,10 +66,8 @@ struct SettingsView: View {
                     Button(l("settings.eraseAll"), role: .destructive) { erase = .all }
                 }
             }
-            Card(title: l("settings.help"), icon: "questionmark.circle") {
-                Text(l("help.modes"))
-                Text(l("help.scope"))
-                Text(l("help.export"))
+            Card(title: l("help.about"), icon: "info.circle") {
+                if let openHelp { Button(l("section.help"), action: openHelp).buttonStyle(.link) }
                 Button(l("settings.showWelcome")) { model.preferences.onboarding = true }
             }
         }
@@ -82,66 +81,89 @@ struct SettingsView: View {
     }
 }
 
-private struct SpeedServerEditor: View {
+struct SpeedServerEditor: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    var customOnly = false
     @State private var name = ""
     @State private var download = ""
     @State private var upload = ""
+    @State private var baseURL = ""
+    @State private var format = SpeedServer.Format.bytes
     @State private var echoTarget = ""
-    @State private var mib = 24
-    @State private var seconds = 20
+    @State private var mib = 256
+    @State private var seconds = 30
     @State private var error = false
     private var l: Localization { model.l }
 
     var body: some View {
-        @Bindable var model = model
         VStack(alignment: .leading, spacing: 12) {
             PageTitle(title: l("settings.speedServer"))
-            Text(l("speed.serverContract")).font(.callout).foregroundStyle(.secondary)
             Form {
+                Picker(l("speed.serverProtocol"), selection: $format) {
+                    Text(l("speed.protocolBytes")).tag(SpeedServer.Format.bytes)
+                    Text("LibreSpeed").tag(SpeedServer.Format.libreSpeed)
+                }
                 TextField(l("generic.name"), text: $name)
-                TextField(l("speed.downloadURL"), text: $download)
-                TextField(l("speed.uploadURL"), text: $upload)
+                if format == .libreSpeed {
+                    TextField(l("speed.libreSpeedURL"), text: $baseURL)
+                    StatusNote(title: l("speed.libreSpeedHelp"))
+                } else {
+                    TextField(l("speed.downloadURL"), text: $download)
+                    TextField(l("speed.uploadURL"), text: $upload)
+                    StatusNote(title: l("speed.serverContract"))
+                }
                 TextField(l("speed.echoTarget"), text: $echoTarget)
                 StatusNote(title: l("speed.echoHelp"))
-                Stepper(l("speed.trafficLimit") + "  " + l.count(mib) + " MiB",
-                    value: $mib, in: 4...64, step: 4)
-                Stepper(l("speed.timeLimit") + "  " + l.seconds(Double(seconds)),
-                    value: $seconds, in: 8...60)
+                TextField(l("speed.trafficMiB"), value: $mib, format: .number)
+                TextField(l("speed.timeSeconds"), value: $seconds, format: .number)
             }
             .formStyle(.grouped)
-            if error { StatusNote(title: l("error.invalidSpeedServer"), icon: "exclamationmark.triangle") }
+
+            if error { StatusNote(title: l("error.invalidSpeedSettings"), icon: "exclamationmark.triangle") }
             HStack {
-                Button(l("speed.restoreServer")) { assign(SpeedServer()) }
+                if !customOnly { Button(l("speed.restoreServer")) { assign(.cloudflare) } }
                 Spacer()
                 Button(l("generic.cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
-                Button(l("generic.save")) {
-                    guard let down = URL(string: download.trimmed), let up = URL(string: upload.trimmed) else {
-                        error = true; return
-                    }
-                    let address = echoTarget.trimmed
-                    let server = SpeedServer(name: name.trimmed, download: down, upload: up, echoTarget: address.isEmpty ? nil : address)
-                    guard server.isValid else { error = true; return }
-                    model.preferences.speedServer = server
-                    model.preferences.speedMiB = mib
-                    model.preferences.speedSeconds = seconds
-                    dismiss()
-                }.keyboardShortcut(.defaultAction)
+                Button(l("generic.save")) { save() }.keyboardShortcut(.defaultAction)
             }
         }
-        .padding(24).frame(width: 560, height: 500)
+        .padding(24).frame(width: 580, height: 525)
         .onAppear {
-            assign(model.preferences.speedServer)
+            let selected = customOnly ? model.preferences.alternateSpeedServer : model.preferences.speedServer
+            if let selected { assign(selected) }
             mib = model.preferences.speedMiB
             seconds = model.preferences.speedSeconds
         }
+    }
+
+    private func save() {
+        let target = echoTarget.trimmed.isEmpty ? nil : echoTarget.trimmed
+        let server: SpeedServer?
+        if format == .libreSpeed, let base = URL(string: baseURL.trimmed) {
+            server = SpeedServer.libreSpeed(name: name.trimmed, base: base, echoTarget: target)
+        } else if format == .bytes, let down = URL(string: download.trimmed), let up = URL(string: upload.trimmed) {
+            server = SpeedServer(name: name.trimmed, download: down, upload: up, echoTarget: target)
+        } else {
+            server = nil
+        }
+        guard let server, server.isValid, SpeedBudget.supportedMiB.contains(mib),
+              SpeedBudget.supportedSeconds.contains(seconds), !model.running else {
+            error = true
+            return
+        }
+        model.useSpeedServer(server)
+        model.preferences.speedMiB = mib
+        model.preferences.speedSeconds = seconds
+        dismiss()
     }
 
     private func assign(_ server: SpeedServer) {
         name = server.name
         download = server.download.absoluteString
         upload = server.upload.absoluteString
+        baseURL = server.format == .libreSpeed ? server.download.deletingLastPathComponent().absoluteString : ""
+        format = server.format ?? .bytes
         echoTarget = server.echoTarget ?? ""
         error = false
     }
