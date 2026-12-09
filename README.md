@@ -4,6 +4,10 @@
 
 Mlem Network Inspector is a native macOS utility for network diagnostics, connectivity testing, performance measurement and comparison of connection profiles. It runs locally on Apple Silicon and uses the existing network configuration.
 
+![Mlem Network Inspector Overview showing the active profile, service checks, and speed test results](docs/images/overview.png)
+
+*The Overview screen with sample measurements.*
+
 ## Install and build
 
 The Apple Silicon build targets macOS 15 or later. Open **Mlem Network Inspector.app** from the Release directory, or open the DMG and drag the app into Applications. The local build has an ad hoc code signature. Distribution with an Apple Developer ID and Apple notarization requires the owner's signing credentials.
