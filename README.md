@@ -18,7 +18,7 @@ scripts/build.sh release
 scripts/build.sh dmg
 ```
 
-The Release app and optional DMG are written to `build/Release/`. The GitHub Actions workflow runs tests and checks the Release build on a hosted Intel Mac.
+The Release app and optional DMG are written to `build/Release/`. GitHub Actions runs unit and integration tests and checks the Release build on a hosted Intel Mac. Use the workflow’s `ui_tests` option to also run XCUITest on Apple Silicon. Locally, `scripts/build.sh test` runs all suites.
 
 ## Run checks
 

@@ -18,7 +18,7 @@ scripts/build.sh release
 scripts/build.sh dmg
 ```
 
-Приложение Release и необязательный DMG сохраняются в `build/Release/`. GitHub Actions запускает тесты и проверяет Release-сборку на раннере macOS с процессором Intel.
+Приложение Release и необязательный DMG сохраняются в `build/Release/`. GitHub Actions запускает модульные и интеграционные тесты и проверяет Release-сборку на раннере Intel. Для запуска XCUITest на Apple Silicon включите параметр `ui_tests` при ручном запуске workflow. Локально `scripts/build.sh test` запускает все наборы тестов.
 
 ## Работа с приложением
 

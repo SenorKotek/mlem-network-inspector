@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      ui_tests:
+        description: Run the UI suite on an Apple Silicon runner
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,8 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: xcodebuild -version
-      - name: Validate translations and run tests
-        run: scripts/build.sh test
+      - name: Validate translations and run unit and integration tests
+        run: scripts/build.sh test-core
       - name: Build and verify Release
         run: scripts/build.sh release
       - name: Collect test results
@@ -25,6 +30,24 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: macos-test-results
+          path: build/tests/*.xcresult
+          if-no-files-found: ignore
+          retention-days: 7
+
+  macos-ui:
+    if: github.event_name == 'workflow_dispatch' && inputs.ui_tests
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: xcodebuild -version
+      - name: Run UI tests
+        run: scripts/build.sh test-ui
+      - name: Collect UI test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: macos-ui-test-results
           path: build/tests/*.xcresult
           if-no-files-found: ignore
           retention-days: 7
