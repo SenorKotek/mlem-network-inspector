@@ -18,18 +18,13 @@ struct ServicesView: View {
         Array(Set(model.catalog.services.map(\.category))).sorted { l.category($0) < l.category($1) }
     }
 
-    private var badgeStates: [UUID: ServiceState] {
-        var result: [UUID: ServiceState] = [:]
-        for service in model.catalog.services {
-            result[service.id] = model.displayState(for: service)
-        }
-        return result
-    }
-
     private var filtered: [Service] {
-        let states = badgeStates
-        let summaries = model.catalog.services.reduce(into: [UUID: Double]()) { values, service in
-            values[service.id] = model.state(for: service).latency.median
+        var states: [UUID: ServiceState] = [:]
+        var latencies: [UUID: Double] = [:]
+        for service in model.catalog.services {
+            let summary = model.state(for: service)
+            states[service.id] = model.displayStatus(for: service, summary: summary).state
+            latencies[service.id] = summary.latency.median
         }
         return model.catalog.services.filter { service in
             (category.isEmpty || service.category == category)
@@ -38,8 +33,8 @@ struct ServicesView: View {
                     || l.category(service.category).localizedStandardContains(search)
                     || service.endpoints.contains { $0.url.absoluteString.localizedStandardContains(search) })
         }.sorted { a, b in
-            if sort == .latency, summaries[a.id] != summaries[b.id] {
-                return (summaries[a.id] ?? .infinity) < (summaries[b.id] ?? .infinity)
+            if sort == .latency, latencies[a.id] != latencies[b.id] {
+                return (latencies[a.id] ?? .infinity) < (latencies[b.id] ?? .infinity)
             }
             if sort == .status, states[a.id] != states[b.id] {
                 return (states[a.id]?.rawValue ?? "") < (states[b.id]?.rawValue ?? "")
@@ -169,7 +164,7 @@ struct ServicesView: View {
 
     private func serviceRow(_ service: Service) -> some View {
         let summary = model.state(for: service)
-        let state = model.displayState(for: service)
+        let status = model.displayStatus(for: service, summary: summary)
         return HStack(spacing: 10) {
             Image(systemName: icon(service.category))
                 .foregroundStyle(Palette.accent).frame(width: 22)
@@ -180,8 +175,15 @@ struct ServicesView: View {
             }
             Spacer(minLength: 2)
             VStack(alignment: .trailing, spacing: 3) {
-                if service.enabled { StatusLabel(state: state) }
-                else { Text(l("services.disabled")).font(.caption).foregroundStyle(.secondary) }
+                if service.enabled {
+                    StatusLabel(state: status.state)
+                    if status.isSlow {
+                        Label(l("services.slowResponse"), systemImage: "clock")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                } else {
+                    Text(l("services.disabled")).font(.caption).foregroundStyle(.secondary)
+                }
                 if let ms = summary.latency.median { Text(l.ms(ms)).font(.caption.monospacedDigit()).foregroundStyle(.secondary) }
             }
         }
@@ -349,11 +351,11 @@ struct ServiceDetail: View {
 
     var body: some View {
         let summary = model.state(for: service)
-        let state = model.displayState(for: service)
+        let status = model.displayStatus(for: service, summary: summary)
         VStack(alignment: .leading, spacing: 14) {
             PageTitle(title: service.name, detail: l.category(service.category))
             HStack {
-                StatusLabel(state: state)
+                StatusLabel(state: status.state)
                 Spacer()
                 Button(l("generic.edit"), action: edit).disabled(model.running)
                 Button(l("services.check")) { model.start(.mlem, services: [service.id]) }
@@ -364,8 +366,10 @@ struct ServiceDetail: View {
                     ForEach(service.endpoints) { item in KeyValue(name: item.method.rawValue, value: item.url.absoluteString) }
                 }
             } else {
-                if state == .partial && summary.state == .ready {
-                    StatusNote(title: l("services.slowResponses"))
+                if service.enabled && status.isSlow {
+                    StatusNote(title: l("services.slowResponse") + ". "
+                        + l("services.slowResponses") + " (" + l.ms(model.profile.monitor.latencyThreshold) + ").",
+                        icon: "clock")
                 }
                 ServiceMetricsBlock(summary: summary)
                 ForEach(summary.probes.suffix(24).reversed()) { ProbeCard(probe: $0) }

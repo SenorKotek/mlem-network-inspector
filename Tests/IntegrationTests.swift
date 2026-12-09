@@ -51,6 +51,26 @@ final class IntegrationTests: XCTestCase {
         XCTAssertNotEqual(snapshots.first, snapshots.last)
     }
 
+    func testSlowSuccessfulResponseKeepsGreenStatus() {
+        let model = AppModel(isolated: true)
+        let service = Service(name: "Fixture", category: "dev", endpoints: [])
+        let threshold = model.profile.monitor.latencyThreshold
+        var probe = makeProbe()
+        probe.statusCode = 302
+
+        for (latency, expectedSlow) in [(threshold - 1, false), (threshold, true), (1022, true)] {
+            probe.metrics.total = latency
+            let status = model.displayStatus(for: service, summary: ServiceSummary(probes: [probe]))
+            XCTAssertEqual(status.state, .ready)
+            XCTAssertEqual(status.isSlow, expectedSlow)
+        }
+
+        probe.state = .partial
+        let partial = model.displayStatus(for: service, summary: ServiceSummary(probes: [probe]))
+        XCTAssertEqual(partial.state, .partial)
+        XCTAssertFalse(partial.isSlow)
+    }
+
     func testScopedHistoryPruneAndDelete() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }

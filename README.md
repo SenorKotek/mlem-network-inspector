@@ -18,7 +18,7 @@ scripts/build.sh release
 scripts/build.sh dmg
 ```
 
-The Release app and optional DMG are written to `build/Release/`. The GitHub Actions workflow runs tests and checks an Apple Silicon Release build.
+The Release app and optional DMG are written to `build/Release/`. The GitHub Actions workflow runs tests and checks the Release build on a hosted Intel Mac.
 
 ## Run checks
 

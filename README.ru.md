@@ -18,7 +18,7 @@ scripts/build.sh release
 scripts/build.sh dmg
 ```
 
-Приложение Release и необязательный DMG сохраняются в `build/Release/`. GitHub Actions запускает тесты и проверяет Release-сборку для Apple Silicon.
+Приложение Release и необязательный DMG сохраняются в `build/Release/`. GitHub Actions запускает тесты и проверяет Release-сборку на раннере macOS с процессором Intel.
 
 ## Работа с приложением
 

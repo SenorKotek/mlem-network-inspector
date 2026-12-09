@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 
 project=MlemNetworkInspector.xcodeproj
 scheme=MlemNetworkInspector
-destination="platform=macOS,arch=arm64"
+destination="platform=macOS,arch=$(uname -m)"
 products="$PWD/build"
 app="Mlem Network Inspector.app"
 mode="${1:-release}"

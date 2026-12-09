@@ -186,12 +186,10 @@ final class AppModel {
         schedule()
     }
 
-    func displayState(for service: Service) -> ServiceState {
-        guard !pendingServiceIDs.contains(service.id) else { return .checking }
-        let summary = state(for: service)
-        if summary.state == .ready, let latency = summary.latency.median,
-           latency >= profile.monitor.latencyThreshold { return .partial }
-        return summary.state
+    func displayStatus(for service: Service, summary: ServiceSummary) -> (state: ServiceState, isSlow: Bool) {
+        let state: ServiceState = pendingServiceIDs.contains(service.id) ? .checking : summary.state
+        let isSlow = state == .ready && summary.latency.median.map { $0 >= profile.monitor.latencyThreshold } == true
+        return (state, isSlow)
     }
 
     func state(for service: Service) -> ServiceSummary {

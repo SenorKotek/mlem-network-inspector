@@ -1,5 +1,10 @@
 # Changelog / История изменений
 
+## 1.0.1
+
+- Successful checks stay green when a response reaches the profile’s latency threshold. The service list and details show a separate slow response note.
+- Успешные проверки остаются зелёными при достижении порога задержки профиля. В списке и карточке сервиса появляется пометка «Медленный ответ».
+
 ## 1.0.0
 
 - Native SwiftUI app with English and Russian interfaces, menu bar access and optional launch at login.
