@@ -45,6 +45,6 @@ The local routing view shows system state and cannot attribute a request to a sp
 
 The app does not require an account or a backend. Keychain stores any saved proxy credentials. History stays on this Mac unless exported. Public data providers can observe source addresses and request metadata. IP lookups, geolocation, automated monitoring and login launches are opt-in. See the [privacy policy](PRIVACY.md) and [security reporting instructions](SECURITY.md).
 
-This repository is private. The owner may elect to publish it under MIT later. No public distribution licence is granted with the private source.
+Mlem Network Inspector is released under the [MIT License](LICENSE).
 
 [Development and contribution notes](CONTRIBUTING.md)
