@@ -23,7 +23,7 @@ struct SettingsView: View {
                 .pickerStyle(.segmented)
                 Toggle(l("settings.login"), isOn: Binding(
                     get: { model.loginStatus == .enabled || model.loginStatus == .requiresApproval },
-                    set: model.setLogin))
+                    set: { model.setLogin($0) }))
                 if model.loginStatus == .requiresApproval {
                     StatusNote(title: l("settings.loginApproval"))
                 }
@@ -48,7 +48,9 @@ struct SettingsView: View {
             }
             Card(title: l("monitor.title"), icon: "timer") {
                 KeyValue(name: l("profile.active"), value: l.profile(model.profile))
-                Toggle(l("monitor.enabled"), isOn: Binding(get: { model.profile.monitor.enabled }, set: model.setMonitoring))
+                Toggle(l("monitor.enabled"), isOn: Binding(
+                    get: { model.profile.monitor.enabled },
+                    set: { model.setMonitoring($0) }))
                 StatusNote(title: l("monitor.profileHelp"))
                 if model.profile.monitor.notifications && !model.notificationsAllowed {
                     Button(l("monitor.enableNotifications")) { model.requestNotifications() }
